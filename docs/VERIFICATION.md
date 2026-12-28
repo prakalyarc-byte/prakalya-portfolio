@@ -1,6 +1,6 @@
 # Verification
 
-Local verification completed on 29 December 2026, 01:07 IST; hosted verification followed at 02:05 IST. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.
+Local and hosted verification completed on 29 December 2026. Hosted checks were repeated after the final mobile layout change. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.
 
 ## Executed checks
 
@@ -44,6 +44,24 @@ Lighthouse 13.9.1 against the local production server, using separate official d
 
 These are local, simulated lab measurements, not production field Core Web Vitals. INP has not been established from real traffic. Scores vary with machine load, cache state, browser and hosting. The 95-point performance aspiration is a target, not a guarantee. Remaining opportunities include framework JavaScript, unused responsive CSS and artwork cache / delivery tuning.
 
+### Final hosted measurements
+
+Lighthouse 13.9.1 also measured **<https://prakalya.dev>** after application commit `ed414b708ad95351b19f1c6a2665cdc3a1ab3bb5` deployed successfully. Each configuration used a fresh Microsoft Edge 159 browser; browser suites were stopped during measurement. Desktop used the official desktop configuration; mobile used the default simulated mobile CPU and network settings.
+
+| Configuration            | Performance | Accessibility | Best practices | SEO |
+| ------------------------ | ----------: | ------------: | -------------: | --: |
+| Hosted desktop           |          98 |           100 |            100 | 100 |
+| Hosted mobile simulation |          93 |           100 |            100 | 100 |
+
+| Hosted lab metric        | Desktop | Mobile simulation |
+| ------------------------ | ------: | ----------------: |
+| Largest Contentful Paint |   0.4 s |             1.7 s |
+| Cumulative Layout Shift  |       0 |                 0 |
+| Total Blocking Time      |  120 ms |            320 ms |
+| First Contentful Paint   |   0.4 s |             1.2 s |
+
+These are measured lab results from the live site, with the same field-data limitations as the local runs. Hosted mobile performance remains below the 95-point aspiration; framework hydration and layout work remain optimization opportunities. No Lighthouse score or Total Blocking Time result is a measurement of field INP.
+
 ## Project evidence
 
 Eco-Loop's 672-sample baseline and optimized replays and 168 matched recorded decisions are preserved in a smaller public dataset; energy totals are checked against the original summaries. Action tokens and redundant audit payloads are excluded. The recorded model is `qwen2.5:1.5b`; it is not the current provider default. The failed comfort-budget flag and decrease in comfort compliance are disclosed.
@@ -56,18 +74,19 @@ The original four application test suites were **not** rerun for this portfolio.
 
 ## Publication and deployment
 
-The source is published in the public [prakalyarc-byte/prakalya-portfolio repository](https://github.com/prakalyarc-byte/prakalya-portfolio), with CI and screenshots. [GitHub Actions run 52380551088](https://github.com/prakalyarc-byte/prakalya-portfolio/actions/runs/52380551088) passed for commit `9ee88329935279ca4acfe351ed9e7fabc4b28669`, including all 26 unit tests and 46 browser tests, installation, types, lint, audit, content checks and production build.
+The source is published in the public [prakalyarc-byte/prakalya-portfolio repository](https://github.com/prakalyarc-byte/prakalya-portfolio), with CI and screenshots. [GitHub Actions run 52382921414](https://github.com/prakalyarc-byte/prakalya-portfolio/actions/runs/52382921414) passed for application commit `ed414b708ad95351b19f1c6a2665cdc3a1ab3bb5`, including all 26 unit tests and 46 browser tests, installation, types, lint, audit, content checks and production build.
 
 The first production deployment completed successfully on Vercel's Hobby plan. The public production alias is **<https://prakalya-portfolio.vercel.app>**; an unsigned HTTPS request returned HTTP 200 with valid TLS and the expected security headers. The Vercel API confirms that GitHub owner `prakalyarc-byte`, repository `prakalya-portfolio` and production branch `main` are connected. No account upgrade or paid infrastructure was configured.
 
-Anonymous production checks passed for all 12 professional and case-study routes, 12 asset / data / API endpoints, the custom 404 and security headers. The served public résumé's SHA-256 matches the locally verified, phone-redacted PDF. Five artwork endpoints returned successfully. Browser checks against the hosted site passed at 1440px desktop and 375px mobile: all four interactive exhibits, graph inspection, SVG fallback and responsive layout. Desktop WebGL initialized; mobile used its default SVG view. Neither profile raised a JavaScript page error or horizontal overflow on the checked routes.
+Anonymous production checks passed on the Vercel alias and were repeated successfully on **<https://prakalya.dev>** after the final application deployment. They covered all 12 professional and case-study routes, 12 asset / data / API endpoints, the custom 404 and security headers. The served public résumé's SHA-256 matches the locally verified, phone-redacted PDF. Five artwork endpoints returned successfully. Browser checks against the hosted site passed at 1440px desktop and 375px mobile: all four interactive exhibits, graph inspection, SVG fallback and responsive layout. Desktop WebGL initialized; mobile used its default SVG view. Neither profile raised a JavaScript page error or horizontal overflow on the checked routes.
 
 A separate [preview deployment](https://prakalya-portfolio-nu8cre345-prakalya-portfolio.vercel.app) reached `READY`. It uses Vercel Authentication protection; the production alias is publicly accessible without sign-in.
 
-The owner saved the required website DNS records in Name.com. Public resolution confirmed both recommended apex A records and the exact `www` CNAME; Name.com nameservers were preserved. Vercel confirmed correct configuration and domain ownership. After certificate issuance, unsigned requests through normal DNS with TLS validation enabled returned **HTTP 200 at <https://prakalya.dev>** and **HTTP 308 from <https://www.prakalya.dev> to the canonical apex**. No registrar credentials were shared. See [Deployment](DEPLOYMENT.md) for the exact records and future checks.
+The owner saved the required website DNS records in Name.com. Public resolution confirmed both recommended apex A records and the exact `www` CNAME; Name.com nameservers were preserved. Vercel confirmed correct configuration, domain ownership and issued certificates for both hostnames. Unsigned requests through normal DNS with TLS validation enabled returned **HTTP 200 at <https://prakalya.dev>** and **HTTP 308 from <https://www.prakalya.dev> to the canonical apex**. Redirects preserve paths and query strings; HTTP also redirects to HTTPS. No registrar credentials were shared. See [Deployment](DEPLOYMENT.md) for the exact records and future checks.
 
 ## Known limits
 
+- Hosted mobile Lighthouse performance is 93, below the 95-point aspiration.
 - Browser emulation is not testing on a physical phone; field INP is not available.
 - Artistic project studies and simplified architecture flows are explanatory, not exact physical / architectural models.
 - Historical graph states and older screenshots were not reconstructed without evidence.
