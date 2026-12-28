@@ -1,6 +1,6 @@
 # Verification
 
-Verified locally on 29 December 2026, 01:07 IST. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.
+Local verification completed on 29 December 2026, 01:07 IST; hosted verification followed at 02:05 IST. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.
 
 ## Executed checks
 
@@ -52,17 +52,21 @@ The PCOS metrics and charts come from the published aggregate evaluation of 13 s
 
 The original four application test suites were **not** rerun for this portfolio. Their source files and verification notes are supporting repository evidence, not claims of tests executed during this delivery.
 
-## Publication and deployment boundary
+## Publication and deployment
 
-The source is prepared for the public `prakalyarc-byte/prakalya-portfolio` repository, with CI and screenshots. Vercel CLI reported no authenticated account. Device authorization was requested; its temporary deployment option was unavailable for this attempt. No deployment success, Git integration, preview URL or production URL is claimed.
+The source is published in the public [prakalyarc-byte/prakalya-portfolio repository](https://github.com/prakalyarc-byte/prakalya-portfolio), with CI and screenshots. [GitHub Actions run 52371116026](https://github.com/prakalyarc-byte/prakalya-portfolio/actions/runs/52371116026) passed for application commit `98d214ce065025e908d3fd8d5611c520bbb858e0`, including all 26 unit tests and 46 browser tests, installation, types, lint, audit, content checks and production build.
 
-Public DNS inspection found the existing apex A record `91.195.240.94` and Name.com nameservers. No DNS records were changed. An HTTPS request to the existing domain failed its TLS handshake; this is not a deployed portfolio endpoint. The intended canonical URL is `https://prakalya.dev`.
+The first production deployment completed successfully on Vercel's Hobby plan. The public production alias is **<https://prakalya-portfolio.vercel.app>**; an unsigned HTTPS request returned HTTP 200 with valid TLS and the expected security headers. The Vercel API confirms that GitHub owner `prakalyarc-byte`, repository `prakalya-portfolio` and production branch `main` are connected. No account upgrade or paid infrastructure was configured.
 
-To complete activation, authenticate Vercel, import the public repository on the eligible personal plan, deploy, add the apex and `www` domains, and obtain the exact project-specific DNS targets from Vercel. Apply only those required records at Name.com, preserving unrelated records. Verify ownership, propagation, HTTPS, the `www` redirect and production functionality afterward. See [deployment instructions](DEPLOYMENT.md).
+Anonymous production checks passed for all 12 professional and case-study routes, 12 asset / data / API endpoints, the custom 404 and security headers. The served public résumé's SHA-256 matches the locally verified, phone-redacted PDF. Five artwork endpoints returned successfully. Browser checks against the hosted site passed at 1440px desktop and 375px mobile: all four interactive exhibits, graph inspection, SVG fallback and responsive layout. Desktop WebGL initialized; mobile used its default SVG view. Neither profile raised a JavaScript page error or horizontal overflow on the checked routes.
+
+A separate [preview deployment](https://prakalya-portfolio-nu8cre345-prakalya-portfolio.vercel.app) reached `READY`. It uses Vercel Authentication protection; the production alias is publicly accessible without sign-in.
+
+Both custom domains are attached, domain ownership is verified, and `www.prakalya.dev` is configured for a permanent HTTP 308 redirect to `prakalya.dev`. Vercel's live DNS check still sees the parking A record `91.195.240.94` at Name.com. No registrar records were changed by this workspace. Custom-domain HTTPS and the public redirect remain unverified until the owner saves the exact project-specific DNS records in [Deployment](DEPLOYMENT.md). The intended canonical URL remains `https://prakalya.dev`.
 
 ## Known limits
 
-- Production-domain and Vercel verification await account access.
+- Custom-domain DNS, HTTPS and public redirect verification await the Name.com record changes.
 - Browser emulation is not testing on a physical phone; field INP is not available.
 - Artistic project studies and simplified architecture flows are explanatory, not exact physical / architectural models.
 - Historical graph states and older screenshots were not reconstructed without evidence.
