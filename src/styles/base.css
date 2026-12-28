@@ -5071,3 +5071,10 @@ kbd {
     font-size: 35px;
   }
 }
+@media screen and (max-width: 700px) {
+  /* Let long homepage sections enter layout as they approach the viewport. */
+  .hero ~ section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 1000px;
+  }
+}

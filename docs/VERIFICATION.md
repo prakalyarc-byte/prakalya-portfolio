@@ -18,6 +18,8 @@ Local verification completed on 29 December 2026, 01:07 IST; hosted verification
 
 The browser suite covers all professional routes, source-linked case studies, Under the Hood layers, all four exhibits, search and technology filtering, shared interest highlighting, graph navigation, timeline filters, local retrieval and abstention, command search, theme persistence, keyboard navigation, résumé links, static rendering, WebGL initialization failure, project-study controls and scroll selection, activity fallback, local links and responsive layouts. Mobile graphics opt-in is exercised explicitly.
 
+After adding mobile offscreen layout containment, a fresh production build and 16 focused desktop / mobile browser tests passed, including ordinary scrolling, project-study controls, filters, reduced motion, WebGL failure, responsive widths and automated accessibility scans.
+
 ## Rendered review and accessibility
 
 Actual pages were inspected at 375px mobile and 1440px desktop in light and dark themes. Browser layout checks cover 375, 768, 1280, 1440 and 1920 pixels and found no horizontal overflow. The checked-in desktop and mobile screenshots are actual local production renders.
@@ -54,7 +56,7 @@ The original four application test suites were **not** rerun for this portfolio.
 
 ## Publication and deployment
 
-The source is published in the public [prakalyarc-byte/prakalya-portfolio repository](https://github.com/prakalyarc-byte/prakalya-portfolio), with CI and screenshots. [GitHub Actions run 52371116026](https://github.com/prakalyarc-byte/prakalya-portfolio/actions/runs/52371116026) passed for application commit `98d214ce065025e908d3fd8d5611c520bbb858e0`, including all 26 unit tests and 46 browser tests, installation, types, lint, audit, content checks and production build.
+The source is published in the public [prakalyarc-byte/prakalya-portfolio repository](https://github.com/prakalyarc-byte/prakalya-portfolio), with CI and screenshots. [GitHub Actions run 52380551088](https://github.com/prakalyarc-byte/prakalya-portfolio/actions/runs/52380551088) passed for commit `9ee88329935279ca4acfe351ed9e7fabc4b28669`, including all 26 unit tests and 46 browser tests, installation, types, lint, audit, content checks and production build.
 
 The first production deployment completed successfully on Vercel's Hobby plan. The public production alias is **<https://prakalya-portfolio.vercel.app>**; an unsigned HTTPS request returned HTTP 200 with valid TLS and the expected security headers. The Vercel API confirms that GitHub owner `prakalyarc-byte`, repository `prakalya-portfolio` and production branch `main` are connected. No account upgrade or paid infrastructure was configured.
 
@@ -62,11 +64,10 @@ Anonymous production checks passed for all 12 professional and case-study routes
 
 A separate [preview deployment](https://prakalya-portfolio-nu8cre345-prakalya-portfolio.vercel.app) reached `READY`. It uses Vercel Authentication protection; the production alias is publicly accessible without sign-in.
 
-Both custom domains are attached, domain ownership is verified, and `www.prakalya.dev` is configured for a permanent HTTP 308 redirect to `prakalya.dev`. Vercel's live DNS check still sees the parking A record `91.195.240.94` at Name.com. No registrar records were changed by this workspace. Custom-domain HTTPS and the public redirect remain unverified until the owner saves the exact project-specific DNS records in [Deployment](DEPLOYMENT.md). The intended canonical URL remains `https://prakalya.dev`.
+The owner saved the required website DNS records in Name.com. Public resolution confirmed both recommended apex A records and the exact `www` CNAME; Name.com nameservers were preserved. Vercel confirmed correct configuration and domain ownership. After certificate issuance, unsigned requests through normal DNS with TLS validation enabled returned **HTTP 200 at <https://prakalya.dev>** and **HTTP 308 from <https://www.prakalya.dev> to the canonical apex**. No registrar credentials were shared. See [Deployment](DEPLOYMENT.md) for the exact records and future checks.
 
 ## Known limits
 
-- Custom-domain DNS, HTTPS and public redirect verification await the Name.com record changes.
 - Browser emulation is not testing on a physical phone; field INP is not available.
 - Artistic project studies and simplified architecture flows are explanatory, not exact physical / architectural models.
 - Historical graph states and older screenshots were not reconstructed without evidence.

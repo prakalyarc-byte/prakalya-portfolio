@@ -2,7 +2,7 @@
 
 **Always curious. Always creating.**
 
-[Live portfolio](https://prakalya-portfolio.vercel.app) · [Public source](https://github.com/prakalyarc-byte/prakalya-portfolio)
+[Live portfolio](https://prakalya.dev) · [Vercel alias](https://prakalya-portfolio.vercel.app) · [Public source](https://github.com/prakalyarc-byte/prakalya-portfolio)
 
 A professional engineering portfolio built around a reproducible visual identity: an Engineering Fingerprint generated from reviewed project and technology relationships. Next.js App Router, React, strict TypeScript, Three.js and custom CSS. No API keys or original application backends are required.
 
@@ -71,4 +71,4 @@ See [Architecture](docs/ARCHITECTURE.md), [Content updates](docs/CONTENT.md), [D
 
 To evolve the fingerprint, review the new repository and its rights, add a stable project record with source-backed technology relationships, update the evidence inventory, and run verification before publishing. New verified edges create new ridges while existing identifier-derived phases remain stable.
 
-GitHub Actions verifies installation, types, lint, content boundaries, graph / retrieval tests, audit, production build and desktop / mobile browser behavior. The production site runs on Vercel's Hobby plan. The connected GitHub repository deploys `main` to production and provides branch previews. The existing `prakalya.dev` domain is attached; activation awaits the Name.com DNS changes documented in [Deployment](docs/DEPLOYMENT.md).
+GitHub Actions verifies installation, types, lint, content boundaries, graph / retrieval tests, audit, production build and desktop / mobile browser behavior. The production site runs on Vercel's Hobby plan. The connected GitHub repository deploys `main` to production and provides branch previews; a GitHub-triggered production deployment was verified. The existing `prakalya.dev` domain serves the portfolio over HTTPS, with `www` redirecting to it. See [Deployment](docs/DEPLOYMENT.md) for DNS records and maintenance.
