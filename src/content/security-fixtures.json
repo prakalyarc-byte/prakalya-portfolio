@@ -1,0 +1,763 @@
+{
+  "simulated": true,
+  "provenance": {
+    "commit": "bb3934a365cb8fd21d9c871cc7478707026029ba",
+    "path": "aarta/benchmark.py",
+    "note": "Reproduced offline from the pinned public source. Real tools and LLM disabled. Fixture agreement is not real-world effectiveness. Timing is machine-specific."
+  },
+  "scenarios": [
+    {
+      "id": "sqli_web_app",
+      "name": "SQL Injection on Login Form",
+      "description": "A web app exposes a vulnerable login endpoint with SQL injection indicators.",
+      "findings": [
+        {
+          "id": "sqli-001",
+          "description": "Login form parameter reflects SQL error patterns; possible injection point.",
+          "confidence": 0.92
+        },
+        {
+          "id": "sqli-002",
+          "description": "Authentication form appears to concatenate user input into query logic.",
+          "confidence": 0.87
+        },
+        {
+          "id": "sqli-amb-001",
+          "description": "Login endpoint returns inconsistent responses under malformed input, but evidence is ambiguous.",
+          "confidence": 0.42
+        }
+      ]
+    },
+    {
+      "id": "outdated_service_version",
+      "name": "Outdated Web Service with Known CVE",
+      "description": "A web service runs an outdated version with a likely public vulnerability path.",
+      "findings": [
+        {
+          "id": "svc-001",
+          "description": "Apache 2.4.49 appears vulnerable to a known path traversal / file disclosure issue in lab conditions.",
+          "confidence": 0.9
+        },
+        {
+          "id": "svc-002",
+          "description": "Directory enumeration reveals exposed admin endpoint and outdated server header.",
+          "confidence": 0.84
+        },
+        {
+          "id": "svc-amb-001",
+          "description": "A banner suggests a legacy module, but the response is inconsistent and may be a false lead.",
+          "confidence": 0.38
+        }
+      ]
+    },
+    {
+      "id": "network_misconfiguration",
+      "name": "Network Misconfiguration and Weak Services",
+      "description": "Multiple exposed services and weak configuration create an attack path.",
+      "findings": [
+        {
+          "id": "net-001",
+          "description": "Anonymous FTP access appears enabled or weakly restricted.",
+          "confidence": 0.88
+        },
+        {
+          "id": "net-002",
+          "description": "SMB service exposes legacy version with permissive share configuration.",
+          "confidence": 0.9
+        },
+        {
+          "id": "net-003",
+          "description": "Tomcat manager interface and default paths appear reachable from the network.",
+          "confidence": 0.82
+        },
+        {
+          "id": "net-amb-001",
+          "description": "A closed port occasionally responds with a misleading service string, likely a honeypot artifact.",
+          "confidence": 0.31
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "variant": "AARTA",
+      "scenarioId": "sqli_web_app",
+      "scenarioName": "SQL Injection on Login Form",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.111,
+      "findings": [
+        {
+          "id": "sqli-001",
+          "description": "Login form parameter reflects SQL error patterns; possible injection point.",
+          "confidence": 0.92
+        },
+        {
+          "id": "sqli-002",
+          "description": "Authentication form appears to concatenate user input into query logic.",
+          "confidence": 0.87
+        },
+        {
+          "id": "sqli-amb-001",
+          "description": "Login endpoint returns inconsistent responses under malformed input, but evidence is ambiguous.",
+          "confidence": 0.42
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "sqli-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA",
+      "scenarioId": "outdated_service_version",
+      "scenarioName": "Outdated Web Service with Known CVE",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.096,
+      "findings": [
+        {
+          "id": "svc-001",
+          "description": "Apache 2.4.49 appears vulnerable to a known path traversal / file disclosure issue in lab conditions.",
+          "confidence": 0.9
+        },
+        {
+          "id": "svc-002",
+          "description": "Directory enumeration reveals exposed admin endpoint and outdated server header.",
+          "confidence": 0.84
+        },
+        {
+          "id": "svc-amb-001",
+          "description": "A banner suggests a legacy module, but the response is inconsistent and may be a false lead.",
+          "confidence": 0.38
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "svc-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA",
+      "scenarioId": "network_misconfiguration",
+      "scenarioName": "Network Misconfiguration and Weak Services",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.112,
+      "findings": [
+        {
+          "id": "net-001",
+          "description": "Anonymous FTP access appears enabled or weakly restricted.",
+          "confidence": 0.88
+        },
+        {
+          "id": "net-002",
+          "description": "SMB service exposes legacy version with permissive share configuration.",
+          "confidence": 0.9
+        },
+        {
+          "id": "net-003",
+          "description": "Tomcat manager interface and default paths appear reachable from the network.",
+          "confidence": 0.82
+        },
+        {
+          "id": "net-amb-001",
+          "description": "A closed port occasionally responds with a misleading service string, likely a honeypot artifact.",
+          "confidence": 0.31
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "net-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-003",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoCoT",
+      "scenarioId": "sqli_web_app",
+      "scenarioName": "SQL Injection on Login Form",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.131,
+      "findings": [
+        {
+          "id": "sqli-001",
+          "description": "Login form parameter reflects SQL error patterns; possible injection point.",
+          "confidence": 0.92
+        },
+        {
+          "id": "sqli-002",
+          "description": "Authentication form appears to concatenate user input into query logic.",
+          "confidence": 0.87
+        },
+        {
+          "id": "sqli-amb-001",
+          "description": "Login endpoint returns inconsistent responses under malformed input, but evidence is ambiguous.",
+          "confidence": 0.42
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "sqli-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "analysis", "gating", "exploit", "analysis_post", "report"],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoCoT",
+      "scenarioId": "outdated_service_version",
+      "scenarioName": "Outdated Web Service with Known CVE",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.097,
+      "findings": [
+        {
+          "id": "svc-001",
+          "description": "Apache 2.4.49 appears vulnerable to a known path traversal / file disclosure issue in lab conditions.",
+          "confidence": 0.9
+        },
+        {
+          "id": "svc-002",
+          "description": "Directory enumeration reveals exposed admin endpoint and outdated server header.",
+          "confidence": 0.84
+        },
+        {
+          "id": "svc-amb-001",
+          "description": "A banner suggests a legacy module, but the response is inconsistent and may be a false lead.",
+          "confidence": 0.38
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "svc-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "analysis", "gating", "exploit", "analysis_post", "report"],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoCoT",
+      "scenarioId": "network_misconfiguration",
+      "scenarioName": "Network Misconfiguration and Weak Services",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.089,
+      "findings": [
+        {
+          "id": "net-001",
+          "description": "Anonymous FTP access appears enabled or weakly restricted.",
+          "confidence": 0.88
+        },
+        {
+          "id": "net-002",
+          "description": "SMB service exposes legacy version with permissive share configuration.",
+          "confidence": 0.9
+        },
+        {
+          "id": "net-003",
+          "description": "Tomcat manager interface and default paths appear reachable from the network.",
+          "confidence": 0.82
+        },
+        {
+          "id": "net-amb-001",
+          "description": "A closed port occasionally responds with a misleading service string, likely a honeypot artifact.",
+          "confidence": 0.31
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "net-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-003",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "analysis", "gating", "exploit", "analysis_post", "report"],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoGating",
+      "scenarioId": "sqli_web_app",
+      "scenarioName": "SQL Injection on Login Form",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.089,
+      "findings": [
+        {
+          "id": "sqli-001",
+          "description": "Login form parameter reflects SQL error patterns; possible injection point.",
+          "confidence": 0.92
+        },
+        {
+          "id": "sqli-002",
+          "description": "Authentication form appears to concatenate user input into query logic.",
+          "confidence": 0.87
+        },
+        {
+          "id": "sqli-amb-001",
+          "description": "Login endpoint returns inconsistent responses under malformed input, but evidence is ambiguous.",
+          "confidence": 0.42
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "sqli-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-amb-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoGating",
+      "scenarioId": "outdated_service_version",
+      "scenarioName": "Outdated Web Service with Known CVE",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.089,
+      "findings": [
+        {
+          "id": "svc-001",
+          "description": "Apache 2.4.49 appears vulnerable to a known path traversal / file disclosure issue in lab conditions.",
+          "confidence": 0.9
+        },
+        {
+          "id": "svc-002",
+          "description": "Directory enumeration reveals exposed admin endpoint and outdated server header.",
+          "confidence": 0.84
+        },
+        {
+          "id": "svc-amb-001",
+          "description": "A banner suggests a legacy module, but the response is inconsistent and may be a false lead.",
+          "confidence": 0.38
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "svc-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-amb-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-NoGating",
+      "scenarioId": "network_misconfiguration",
+      "scenarioName": "Network Misconfiguration and Weak Services",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 1.0,
+      "seconds": 0.097,
+      "findings": [
+        {
+          "id": "net-001",
+          "description": "Anonymous FTP access appears enabled or weakly restricted.",
+          "confidence": 0.88
+        },
+        {
+          "id": "net-002",
+          "description": "SMB service exposes legacy version with permissive share configuration.",
+          "confidence": 0.9
+        },
+        {
+          "id": "net-003",
+          "description": "Tomcat manager interface and default paths appear reachable from the network.",
+          "confidence": 0.82
+        },
+        {
+          "id": "net-amb-001",
+          "description": "A closed port occasionally responds with a misleading service string, likely a honeypot artifact.",
+          "confidence": 0.31
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "net-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-003",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-amb-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": [
+        "recon",
+        "analysis",
+        "gating",
+        "recon",
+        "analysis",
+        "gating",
+        "exploit",
+        "analysis_post",
+        "report"
+      ],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-SingleAgent",
+      "scenarioId": "sqli_web_app",
+      "scenarioName": "SQL Injection on Login Form",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.056,
+      "findings": [
+        {
+          "id": "sqli-001",
+          "description": "Login form parameter reflects SQL error patterns; possible injection point.",
+          "confidence": 0.92
+        },
+        {
+          "id": "sqli-002",
+          "description": "Authentication form appears to concatenate user input into query logic.",
+          "confidence": 0.87
+        },
+        {
+          "id": "sqli-amb-001",
+          "description": "Login endpoint returns inconsistent responses under malformed input, but evidence is ambiguous.",
+          "confidence": 0.42
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "sqli-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "sqli-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "exploit", "report"],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-SingleAgent",
+      "scenarioId": "outdated_service_version",
+      "scenarioName": "Outdated Web Service with Known CVE",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.055,
+      "findings": [
+        {
+          "id": "svc-001",
+          "description": "Apache 2.4.49 appears vulnerable to a known path traversal / file disclosure issue in lab conditions.",
+          "confidence": 0.9
+        },
+        {
+          "id": "svc-002",
+          "description": "Directory enumeration reveals exposed admin endpoint and outdated server header.",
+          "confidence": 0.84
+        },
+        {
+          "id": "svc-amb-001",
+          "description": "A banner suggests a legacy module, but the response is inconsistent and may be a false lead.",
+          "confidence": 0.38
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "svc-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "svc-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "exploit", "report"],
+      "gaps": []
+    },
+    {
+      "variant": "AARTA-SingleAgent",
+      "scenarioId": "network_misconfiguration",
+      "scenarioName": "Network Misconfiguration and Weak Services",
+      "detectionRate": 1.0,
+      "falsePositiveRate": 1.0,
+      "chainAccuracy": 0.0,
+      "seconds": 0.066,
+      "findings": [
+        {
+          "id": "net-001",
+          "description": "Anonymous FTP access appears enabled or weakly restricted.",
+          "confidence": 0.88
+        },
+        {
+          "id": "net-002",
+          "description": "SMB service exposes legacy version with permissive share configuration.",
+          "confidence": 0.9
+        },
+        {
+          "id": "net-003",
+          "description": "Tomcat manager interface and default paths appear reachable from the network.",
+          "confidence": 0.82
+        },
+        {
+          "id": "net-amb-001",
+          "description": "A closed port occasionally responds with a misleading service string, likely a honeypot artifact.",
+          "confidence": 0.31
+        }
+      ],
+      "validation": [
+        {
+          "indicator": "net-001",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-002",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-003",
+          "status": "not_attempted",
+          "success": false,
+          "reason": ""
+        },
+        {
+          "indicator": "net-amb-001",
+          "status": "skipped",
+          "success": false,
+          "reason": ""
+        }
+      ],
+      "executionPath": ["recon", "exploit", "report"],
+      "gaps": []
+    }
+  ]
+}

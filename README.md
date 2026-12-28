@@ -1,0 +1,72 @@
+# Prakalya — The Digital Mind
+
+**Always curious. Always creating.**
+
+A professional engineering portfolio built around a reproducible visual identity: an Engineering Fingerprint generated from reviewed project and technology relationships. Next.js App Router, React, strict TypeScript, Three.js and custom CSS. No API keys or original application backends are required.
+
+![Portfolio desktop view](docs/screenshots/desktop.webp)
+
+## The experience
+
+- A graph-derived 3D fingerprint with SVG fallback, project focus, keyboard-accessible controls, rotation, pause and reset.
+- Four continuous artistic transformations: building, agent network, application layers and ML data field. Ordinary scrolling and direct controls share the same state.
+- Four commit-pinned case studies: **Eco-Loop**, **AARTA**, **Campus Marketplace** and **PCOS Detection**.
+- **Under the Hood:** genuine application imagery, selectable architecture, actual source excerpts and evidence with limitations.
+- Four lazy-loaded exhibits: recorded AI decisions, simulated security workflows, representative application requests and aggregate model evaluation.
+- A searchable archive, engineering connections, documented milestones and shared interest highlighting.
+- A source-linked local portfolio assistant, explicitly labeled as deterministic search.
+- Cached public GitHub activity with a reviewed snapshot fallback.
+- Light / dark themes, command search, résumé download, print summary and direct professional contact.
+- Static professional content, reduced-motion support, adaptive graphics and no visitor tracking.
+
+<img src="docs/screenshots/mobile.webp" alt="Actual portfolio at a 375-pixel mobile viewport" width="260" />
+
+## Evidence, not embellishment
+
+The public source repositories were reviewed at pinned commits. `src/content/projects.ts` supplies the case studies, archive, skills and graph. Important claims link to actual repository files. `public/data/inventory.json` records reviewed paths and known gaps.
+
+Eco-Loop's stored `qwen2.5:1.5b` replay predates its current provider configuration. Its 0.35% electricity reduction is presented with the comfort compliance decrease and failed comfort-budget flag. AARTA's reproduced fixture benchmark shows its 100% known-negative indicator rate alongside recall. The PCOS project identifies Random Forest as the deployed model, distinguishes comparison leaders, and preserves leakage / clinical-validation limitations.
+
+The public site contains no scanners, target input, medical inference, patient tables, model binaries or original private source materials. The public résumé excludes the private telephone number; the original was preserved. No blanket open-source license has been assigned; see [NOTICE.md](NOTICE.md).
+
+## Local development
+
+Node.js 24 and npm are used for the verified environment. Exact dependency versions and `package-lock.json` are committed.
+
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3333
+```
+
+The application needs no environment variables. `.env.example` documents that boundary. The canonical domain in metadata is `https://prakalya.dev`.
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run check:content
+npm audit
+npm run build
+npm run test:e2e
+```
+
+Browser tests use the installed Microsoft Edge on Windows. In CI, Playwright installs and uses Chromium. The suite starts a production server on port 3333. Use `/?static=1` to inspect the intentional graphics fallback.
+
+## Structure
+
+```text
+src/app/                 Static pages, case-study routes, metadata and activity API
+src/content/             Reviewed profile, project records, excerpts and aggregates
+src/lib/                 Canonical graph, deterministic geometry and local retrieval
+src/components/          Shared interface, fingerprint and isolated exhibits
+src/styles/              Design system, responsive layouts and motion
+public/data/             Reviewed inventory and preprocessed recorded simulation
+public/images/           Necessary optimized public screenshots and charts
+tests/                   Content / graph tests and browser verification
+```
+
+See [Architecture](docs/ARCHITECTURE.md), [Content updates](docs/CONTENT.md), [Deployment](docs/DEPLOYMENT.md) and [Verification](docs/VERIFICATION.md).
+
+To evolve the fingerprint, review the new repository and its rights, add a stable project record with source-backed technology relationships, update the evidence inventory, and run verification before publishing. New verified edges create new ridges while existing identifier-derived phases remain stable.
+
+GitHub Actions verifies installation, types, lint, content boundaries, graph / retrieval tests, audit, production build and desktop / mobile browser behavior. Deployment uses Vercel's eligible personal plan. Custom-domain DNS values must come from the assigned Vercel project; no guessed DNS targets are checked in.

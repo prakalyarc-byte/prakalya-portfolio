@@ -1,0 +1,50 @@
+{
+  "eco-loop-building-agents": [
+    {
+      "path": "worker/tools.py",
+      "startLine": 31,
+      "code": "\ndef validate_action(state: EcoLoopState, heating_c: float, cooling_c: float, reason: str) -> dict:\n    latest = state.telemetry[-1]\n    occupied = bool(latest[\"occupied\"])\n    preconditioning = not occupied and float(latest.get(\"baseline_heating_c\", 0.0)) > 20.0\n    heat_range, cool_range = _limits(occupied or preconditioning)\n    current_heat = float(latest[\"current_heating_c\"])\n    current_cool = float(latest[\"current_cooling_c\"])\n    violations: list[str] = []\n\n    if not all(math.isfinite(v) for v in (heating_c, cooling_c)):\n        violations.append(\"setpoints must be finite\")\n    if not heat_range[0] <= heating_c <= heat_range[1]:\n        violations.append(f\"heating must be within {heat_range}\")\n    if not cool_range[0] <= cooling_c <= cool_range[1]:\n        violations.append(f\"cooling must be within {cool_range}\")\n    if cooling_c - heating_c < 2.0:\n        violations.append(\"deadband must be at least 2 C\")\n    heat_in_range = heat_range[0] <= current_heat <= heat_range[1]\n    cool_in_range = cool_range[0] <= current_cool <= cool_range[1]\n    if (heat_in_range and abs(heating_c - current_heat) > 1.0) or (cool_in_range and abs(cooling_c - current_cool) > 1.0):\n        violations.append(\"setpoint movement must be at most 1 C per decision\")\n\n    zones = latest.get(\"zones\", [])"
+    },
+    {
+      "path": "worker/tools.py",
+      "startLine": 165,
+      "code": "    def evaluate_action(heating_c: float, cooling_c: float, reason: str) -> dict:\n        \"\"\"Validate proposed setpoints and issue a single-use action token.\"\"\"\n        return validate_action(state, heating_c, cooling_c, reason)\n\n    @mcp.tool\n    def apply_setpoints(token: str) -> dict:\n        \"\"\"Queue a previously validated action for the active EnergyPlus callback.\"\"\"\n        action = state.action_tokens.pop(token, None)\n        if action is None:\n            result = {\"applied\": False, \"error\": \"invalid or already-used action token\"}\n        else:\n            state.pending_action = action\n            state.actions.append(action)\n            result = {\"applied\": True, \"action\": action}\n        state.audit.append({\"tool\": \"apply_setpoints\", \"input\": {\"token\": token}, \"result\": result})\n        return result"
+    }
+  ],
+  "aarta": [
+    {
+      "path": "aarta/orchestrator.py",
+      "startLine": 65,
+      "code": "        # Next state: gating (to decide if rescan needed)\n        return ctx, [\"gating\"]\n\n    def _state_gating(self, ctx: SharedContext, mode: str) -> tuple[SharedContext, List[str]]:\n        \"\"\"Gating state: decide if confidence warrants rescan.\"\"\"\n        # Check if any attack chain has high confidence\n        rescan_needed = any(ac.confidence >= 0.9 for ac in ctx.attack_chains)\n        # Avoid infinite loop by only rescanning if recon has not been run multiple times\n        if rescan_needed and self.execution_path.count(\"recon\") < 2:\n            self.logger.debug(\"Gating: high-confidence chain detected; triggering rescan\")\n            return ctx, [\"recon\"]  # Rescan\n        # Otherwise proceed to exploit\n        return ctx, [\"exploit\"]\n\n    def _state_exploit(self, ctx: SharedContext, mode: str) -> tuple[SharedContext, List[str]]:\n        \"\"\"Exploit state: verify vulnerabilities.\"\"\"\n        ctx = self.exploit.run(ctx, mode=mode)"
+    },
+    {
+      "path": "aarta/core/scope_validator.py",
+      "startLine": 1,
+      "code": "\"\"\"\nAARTA Scope Validator\nMandatory safety gate: refuses to execute against IP ranges outside the declared lab subnet.\nThis runs before any agent is invoked.\n\"\"\"\nimport ipaddress\nimport re\nimport socket\nfrom typing import Union\nfrom urllib.parse import urlsplit\n\nfrom aarta.config import LabConfig, DEFAULT_CONFIG\n\n\nclass ScopeValidationError(Exception):\n    \"\"\"Raised when a target falls outside the permitted lab scope.\"\"\"\n    pass\n\n\ndef _resolve_to_ip(target: str) -> str:\n    \"\"\"Resolve a plain host, IP address, or HTTP(S) URL to an IP address.\"\"\"\n    if not isinstance(target, str) or not target.strip():\n        raise ScopeValidationError(\"Target must be a non-empty hostname, IP, or HTTP(S) URL.\")\n    target = target.strip()"
+    }
+  ],
+  "campus-marketplace": [
+    {
+      "path": "backend/src/main/java/com/campusmarketplace/controller/ItemController.java",
+      "startLine": 58,
+      "code": "  @GetMapping\n  public ResponseEntity<PageResponse<ItemResponse>> search(\n      @RequestParam(required = false) String title,\n      @RequestParam(required = false) String keyword,\n      @RequestParam(required = false) Long categoryId,\n      @RequestParam(required = false) BigDecimal minPrice,\n      @RequestParam(required = false) BigDecimal maxPrice,\n      @RequestParam(defaultValue = \"newest\") String sort,\n      @RequestParam(defaultValue = \"0\") int page,\n      @RequestParam(defaultValue = \"12\") int size) {\n    return ResponseEntity.ok(\n        itemService.search(title, keyword, categoryId, minPrice, maxPrice, sort, page, size));\n  }\n\n  @GetMapping(\"/me\")\n  public ResponseEntity<PageResponse<ItemResponse>> myListings(\n      @RequestParam(defaultValue = \"newest\") String sort,\n      @RequestParam(defaultValue = \"0\") int page,\n      @RequestParam(defaultValue = \"12\") int size) {\n    return ResponseEntity.ok(itemService.myListings(sort, page, size));"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__initial_schema.sql",
+      "startLine": 1,
+      "code": "CREATE TABLE IF NOT EXISTS users (\n    id BIGINT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(120) NOT NULL,\n    email VARCHAR(180) NOT NULL,\n    password VARCHAR(255) NOT NULL,\n    phone VARCHAR(30),\n    college VARCHAR(180),\n    created_at DATETIME NOT NULL,\n    PRIMARY KEY (id),\n    UNIQUE KEY uk_users_email (email)\n);\n\nCREATE TABLE IF NOT EXISTS categories (\n    id BIGINT NOT NULL AUTO_INCREMENT,\n    name VARCHAR(120) NOT NULL,\n    PRIMARY KEY (id),\n    UNIQUE KEY uk_categories_name (name)\n);\n\nCREATE TABLE IF NOT EXISTS items (\n    id BIGINT NOT NULL AUTO_INCREMENT,\n    title VARCHAR(180) NOT NULL,\n    description TEXT NOT NULL,\n    price DECIMAL(12,2) NOT NULL,\n    item_condition VARCHAR(40) NOT NULL,"
+    }
+  ],
+  "pcos-detection": [
+    {
+      "path": "django_web_app/predictor/views.py",
+      "startLine": 1,
+      "code": "import json\nimport numpy as np\nimport pandas as pd\nimport joblib\n\nfrom django.shortcuts import render, redirect\nfrom django.contrib.auth import login, authenticate\nfrom django.contrib.auth.models import User\nfrom django.contrib.auth.decorators import login_required\nfrom django.contrib import messages\nfrom django.conf import settings\n\nfrom .forms import PCOSPredictionForm, RegisterForm\n\n# ---------------------------------------------------------------------------\n# Lazy-load model artifacts (avoids crash if PKL files are not yet generated)\n# ---------------------------------------------------------------------------\n_model_dir = settings.MODEL_DIR\n_model = None\n_scaler = None\n_features = None\n\n\ndef _normalize_choice(value, default):"
+    },
+    {
+      "path": "trained_models/selected_features.json",
+      "startLine": 1,
+      "code": "[\n  \"Follicle No. (R)\",\n  \"Follicle No. (L)\",\n  \"Skin darkening (Y/N)\",\n  \"hair growth(Y/N)\",\n  \"Fast food (Y/N)\",\n  \"Weight gain(Y/N)\",\n  \"Cycle length(days)\",\n  \"AMH(ng/mL)\",\n  \"Cycle(R/I)\",\n  \"PRL(ng/mL)\",\n  \"FSH/LH\",\n  \"Avg. F size (L) (mm)\",\n  \"LH(mIU/mL)\",\n  \"Age (yrs)\",\n  \"FSH(mIU/mL)\"\n]"
+    }
+  ]
+}

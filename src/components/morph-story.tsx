@@ -1,0 +1,71 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { projects } from '@/content/projects';
+import type { Form } from '@/lib/fingerprint';
+import { Fingerprint } from './fingerprint';
+const notes = [
+  'A building study. Filaments become floor plates as telemetry meets a bounded decision loop.',
+  'An agent network. The same ridges gather around evidence, orchestration and validation gates.',
+  'A software cutaway. Connected layers trace the interface, API, service and relational data.',
+  'A branching data field. Features flow through a classical machine learning pipeline.',
+];
+export function MorphStory() {
+  const root = useRef<HTMLDivElement>(null);
+  const [form, setForm] = useState<Form>('fingerprint');
+  useEffect(() => {
+    const elements = root.current?.querySelectorAll<HTMLElement>('[data-morph]');
+    if (!elements) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setForm((visible.target as HTMLElement).dataset.morph as Form);
+      },
+      { rootMargin: '-30% 0px -30% 0px', threshold: [0, 0.3, 0.7] },
+    );
+    elements.forEach((e) => observer.observe(e));
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section className="morph-story section-shell" ref={root}>
+      <div className="morph-sticky">
+        <span className="eyebrow">ONE FINGERPRINT / FOUR EXPRESSIONS</span>
+        <h2>
+          The shape
+          <br />
+          of the <em>work.</em>
+        </h2>
+        <Fingerprint compact externalForm={form} onFormChange={setForm} />
+        <p className="small-note">
+          Scroll or select a study. These forms are artistic representations of the verified project
+          graph.
+        </p>
+      </div>
+      <div className="morph-chapters">
+        {projects.map((p, i) => (
+          <article key={p.id} data-morph={p.id} className={form === p.id ? 'active' : ''}>
+            <span className="eyebrow">
+              STUDY 0{i + 1} / {p.category.split(' / ')[0]}
+            </span>
+            <button
+              className="morph-title"
+              aria-pressed={form === p.id}
+              onClick={() => setForm(p.id)}
+            >
+              {p.name}
+              <ArrowUpRight size={21} />
+            </button>
+            <p>{notes[i]}</p>
+            <Link className="text-link" href={`/work/${p.id}`}>
+              Follow the engineering
+              <ArrowUpRight size={13} />
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

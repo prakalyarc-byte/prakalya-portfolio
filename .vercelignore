@@ -1,0 +1,9 @@
+source-materials
+.local
+.research
+.git
+node_modules
+test-results
+playwright-report
+coverage
+docs/screenshots

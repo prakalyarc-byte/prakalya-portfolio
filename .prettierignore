@@ -1,0 +1,9 @@
+node_modules
+.next
+.local
+.research
+source-materials
+package-lock.json
+public/data/eco-replay.json
+playwright-report
+test-results
