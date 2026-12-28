@@ -209,8 +209,13 @@ test('local assistant answers with evidence and abstains on unknown claims', asy
 });
 test('command search traps focus, navigates and closes with Escape', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog');
+  // Establish interactivity before exercising the document-level shortcut.
+  await page.getByRole('button', { name: 'Search portfolio (Control K)', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close search', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await page.keyboard.press('Control+k');
   await expect(dialog).toBeVisible();
   await dialog.getByRole('textbox', { name: 'Search portfolio' }).fill('resume');
   await expect(dialog.getByRole('link', { name: /Résumé/ })).toBeVisible();
