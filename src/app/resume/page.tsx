@@ -53,7 +53,7 @@ export default function Resume() {
           <div>
             <h3>{profile.university}</h3>
             <small>
-              EXPECTED {profile.graduationMonth.toUpperCase()} / CGPA {profile.cgpa}
+              EXPECTED {profile.graduationMonth.toUpperCase()}
             </small>
             <p>
               {profile.degree}

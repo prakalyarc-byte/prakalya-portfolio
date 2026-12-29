@@ -3,6 +3,15 @@ import { resumeDocument, resumeSkills, resumeProjects, experience } from '@/cont
 export type Answer = { text: string; sources: { label: string; href: string }[] };
 export function answerQuestion(input: string): Answer {
   const q = input.trim().slice(0, 400).toLowerCase();
+  if (
+    /\b(?:cgpa|gpa)\b|grade[ -]?point|academic (?:grades?|scores?)|(?:academic|college|university) marks/.test(
+      q,
+    )
+  )
+    return {
+      text: 'My academic grade information is not publicly displayed. Please contact me directly for additional academic details.',
+      sources: [{ label: 'Contact Prakalya', href: '/contact' }],
+    };
   if (!q)
     return {
       text: 'Ask about a project, a technology, my education or availability.',
@@ -46,9 +55,9 @@ export function answerQuestion(input: string): Answer {
         { label: 'Marketplace delivery', href: '/work/campus-marketplace' },
       ],
     };
-  if (/graduate|graduation|university|education|degree|cgpa/.test(q))
+  if (/graduate|graduation|university|education|degree/.test(q))
     return {
-      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: ${profile.graduationMonth}. CGPA: ${profile.cgpa}.`,
+      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: ${profile.graduationMonth}.`,
       sources: [
         { label: 'Public résumé', href: resumeDocument.href },
         { label: 'About Prakalya', href: '/about' },

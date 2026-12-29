@@ -10,7 +10,6 @@ export const profile = {
   specialization: 'Cybersecurity and Blockchain Technology',
   graduation: '2027',
   graduationMonth: 'May 2027',
-  cgpa: '7.85/10',
   availability: 'Open to internships & graduate opportunities',
   locations: 'Hyderabad, Bengaluru & Tamil Nadu',
 };

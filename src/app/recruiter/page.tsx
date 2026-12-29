@@ -76,7 +76,7 @@ export default function Recruiter() {
             {profile.specialization}
           </p>
           <p className="small-note">
-            Expected graduation · {profile.graduationMonth} · CGPA {profile.cgpa}
+            Expected graduation · {profile.graduationMonth}
           </p>
         </article>
         <article>
