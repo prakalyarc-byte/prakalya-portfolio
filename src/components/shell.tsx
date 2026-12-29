@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, Sun, Moon, Search, Menu, X, ArrowRight } from 'lucide-react';
 import { Mark } from './mark';
 import { projects, profile } from '@/content/projects';
@@ -9,7 +9,10 @@ import { projects, profile } from '@/content/projects';
 export const navigation = [
   { href: '/work', label: 'Work' },
   { href: '/explore', label: 'Explore' },
+  { href: '/connections', label: 'Atlas' },
   { href: '/about', label: 'About' },
+  { href: '/recruiter', label: 'Recruiter View' },
+  { href: '/resume', label: 'Résumé' },
   { href: '/contact', label: 'Let’s talk' },
 ];
 const searchPages = [
@@ -23,12 +26,18 @@ const searchPages = [
   { href: '/evolution', label: 'Evolution', detail: 'Verified project publication milestones' },
   { href: '/resume', label: 'Résumé', detail: 'Download the public professional résumé' },
   ...navigation.map((n) => ({ ...n, detail: n.label })),
-];
+].filter((page, index, all) => all.findIndex((other) => other.href === page.href) === index);
+function subscribeTheme(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+}
+const readTheme = () => document.documentElement.dataset.theme === 'dark';
 export function Header() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState('');
-  const [dark, setDark] = useState(false);
+  const dark = useSyncExternalStore(subscribeTheme, readTheme, () => false);
   const dialog = useRef<HTMLDialogElement>(null);
   const results = searchPages.filter((p) =>
     `${p.label} ${p.detail} ${p.href}`
@@ -46,8 +55,12 @@ export function Header() {
     const next = document.documentElement.dataset.theme !== 'dark';
     document.documentElement.dataset.theme = next ? 'dark' : 'light';
     localStorage.setItem('theme', next ? 'dark' : 'light');
-    setDark(next);
   };
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', dark ? '#111416' : '#f5f2e9');
+  }, [dark]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -86,14 +99,19 @@ export function Header() {
         <div className="header-tools">
           <button
             className="icon-button search-trigger"
-            aria-label="Search portfolio (Control K)"
+            aria-keyshortcuts="Meta+K Control+K"
             onClick={() => dialog.current?.showModal()}
           >
             <Search size={16} />
+            <span className="sr-only">Search portfolio</span>
             <kbd>⌘ K</kbd>
           </button>
           <button className="icon-button" onClick={toggleTheme} aria-label="Toggle color theme">
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
+            {dark ? (
+              <Sun data-theme-icon="sun" size={17} />
+            ) : (
+              <Moon data-theme-icon="moon" size={17} />
+            )}
           </button>
           <button
             className="icon-button menu-toggle"

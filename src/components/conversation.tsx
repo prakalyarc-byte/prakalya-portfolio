@@ -20,11 +20,9 @@ export function Conversation() {
   return (
     <div className="conversation">
       <div className="conversation-intro">
-        <span className="eyebrow">04 / IN CONVERSATION</span>
+        <span className="eyebrow">05 / IN CONVERSATION</span>
         <h2>
-          Ask a little
-          <br />
-          <em>more.</em>
+          Ask <em>Prakalya.</em>
         </h2>
         <p>
           A closer look at the work,
@@ -42,6 +40,10 @@ export function Conversation() {
             'Which projects use Python?',
             'How does Eco-Loop validate decisions?',
             'When does Prakalya graduate?',
+            'How is Campus Marketplace secured?',
+            'Why was Random Forest selected?',
+            'What is your internship experience?',
+            'Which projects demonstrate SRE or automation skills?',
           ].map((q) => (
             <button key={q} onClick={() => ask(q)}>
               {q}

@@ -1,0 +1,25 @@
+:root {
+  --text-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --text-caption: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-ui: 0.9375rem;
+  --text-nav: 0.9375rem;
+  --text-project-title: clamp(2rem, 2.6vw, 2.5rem);
+  --text-section: clamp(2.25rem, 4.2vw, 4rem);
+  --text-page: clamp(2.75rem, 6vw, 5.25rem);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 6rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --duration-fast: 150ms;
+  --duration-ui: 280ms;
+  --duration-scene: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 70px rgb(29 30 68 / 0.07);
+}

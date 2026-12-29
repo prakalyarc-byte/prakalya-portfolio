@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { activitySnapshot, reviewedAt, type ActivityItem } from '@/content/activity';
+import { projects, techName } from '@/content/projects';
 export function Activity() {
   const [data, setData] = useState({
     source: 'snapshot',
@@ -84,7 +85,15 @@ export function Activity() {
                 <span className="status-dot" />
                 {item.name}
               </span>
-              <span>{item.language}</span>
+              <span className="activity-stack">
+                <strong>
+                  {Object.keys(projects.find((p) => p.repo === item.name)?.technologies ?? {})
+                    .slice(0, 3)
+                    .map(techName)
+                    .join(' · ')}
+                </strong>
+                <small>GitHub primary language: {item.language}</small>
+              </span>
               <time dateTime={item.pushedAt}>
                 Pushed{' '}
                 {new Date(item.pushedAt).toLocaleDateString('en-GB', {

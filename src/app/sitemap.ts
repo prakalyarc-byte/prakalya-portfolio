@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/evolution',
     '/about',
     '/resume',
+    '/recruiter',
     '/contact',
     ...projects.map((p) => `/work/${p.id}`),
   ].map((path) => ({

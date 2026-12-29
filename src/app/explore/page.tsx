@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Exhibition } from '@/components/exhibition';
 export const metadata: Metadata = {
-  title: 'Experiments',
+  title: 'Engineering Lab',
   description:
     'An interactive engineering exhibition: recorded AI decisions, simulated security workflows, application requests and aggregate model evaluation.',
   alternates: { canonical: '/explore' },
@@ -13,9 +13,9 @@ export default function Explore() {
   return (
     <>
       <section className="page-intro section-shell">
-        <span className="eyebrow">THE ENGINEERING EXHIBITION</span>
+        <span className="eyebrow">THE ENGINEERING EXHIBITION / INTERACTIVE STUDIES</span>
         <h1>
-          A closer <em>look.</em>
+          The Engineering <em>Lab.</em>
         </h1>
         <p>
           The interesting part is often beneath the surface. Four small windows into how the work

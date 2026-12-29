@@ -18,11 +18,27 @@ The renderer loads Three.js after the readable first render. It reuses buffer ge
 
 The optional scroll narrative uses ordinary IntersectionObserver events and a sticky visual. The same project selection can be made with keyboard-operable buttons. There is no scroll interception or forced scroll progression.
 
+Phase 2 uses nested open whorl curves rather than intersecting project loops. Every evidenced edge retains its stable project / technology identity and three ridges across all five forms. Assembly uses geometry draw ranges, with four project beacons and screen-projected pointer selection. HTML project controls and tooltips provide equivalent touch and keyboard access. The technology spotlight has prerendered SVG variants as well as WebGL highlighting. Reduced motion starts with the static view; explicit 3D opt-in remains available.
+
+## Engineering Atlas
+
+`src/lib/atlas-layout.ts` packs category groups from measured DOM node and heading rectangles. `ResizeObserver` and font readiness update those measurements when text wraps or a container changes width. The layout keeps measured nodes apart instead of estimating text around fixed SVG points. Focused subgraphs reduce edge clutter; navigation categories do not create new evidence relationships.
+
+The map has selection, project expansion, category / text / role filtering, pan, keyboard navigation, zoom, fit and reset. A normal HTML evidence panel stacks on narrower screens. A categorized, collapsible list provides an equivalent alternative. Geometry invariants and browser label-bound checks cover the requested viewport widths; separate browser screenshot baselines track the focused map in both themes.
+
+## Presentation and routing
+
+Typography, spacing and motion tokens live in `src/styles/tokens.css`. Manrope is a locally served 24.5 KB Latin variable font, licensed under the included SIL OFL; headings retain the editorial serif treatment. Existing shared component styles use the same type tokens. Project identity, Atlas and exhibition presentation have dedicated stylesheets.
+
+The creative homepage remains the default. `/recruiter` provides a concise professional route using the same profile and project evidence. Role selection prioritizes relevant projects without removing the others. Shared project-image transitions progressively enhance normal Next.js routing through the browser View Transitions API, with a route-ready signal, bounded fallback and reduced-motion bypass. Essential content is visible before client effects, and native navigation remains available when the API is absent.
+
 ## Interactive exhibits
 
 Static fingerprint and project studies are served from prerendered `/art/[form]` SVG routes, generated from the same canonical graph and versioned by reviewed commits. Reusing these cached images keeps large path strings out of the page HTML and React hydration. The WebGL boundary exports only the scene primitives in use, and geometry allocation yields between small batches to limit blocking work.
 
 On small screens, the generated SVG is the default rendering. An explicit **3D** control loads the interactive renderer on demand, preserving the sculpture and project exploration while avoiding mandatory graphics startup on mobile. Desktop initializes the visible sculpture automatically. All essential controls and professional content remain HTML.
+
+The SVG representation samples 48 segments per ridge while the desktop WebGL geometry retains its higher detail. Every evidenced edge still has three ridges in either renderer. The artwork cache version changes when representation details change. Ridge material appearance updates only when selection, role or theme changes; a theme observer also repaints paused scenes.
 
 - **AI Decision Replay:** lazy-loads 672 exact baseline and optimized samples, and 168 audit-linked decisions. Tokens, redundant audit payloads and nonexistent model reasoning are omitted. The stored comfort-budget failure remains visible.
 - **Security Workflow Explorer:** displays reviewed scenario fixtures and 12 offline reproduced benchmark runs. Real tools and LLMs were disabled. The measured 100% known-negative indicator rate is shown alongside recall; no real-world effectiveness is inferred.

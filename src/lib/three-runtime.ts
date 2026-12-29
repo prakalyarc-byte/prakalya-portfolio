@@ -8,4 +8,7 @@ export {
   Float32BufferAttribute,
   LineBasicMaterial,
   Line,
+  Points,
+  PointsMaterial,
+  Vector3,
 } from 'three';

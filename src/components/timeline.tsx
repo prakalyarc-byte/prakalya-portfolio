@@ -9,7 +9,7 @@ const milestones = [
   {
     date: '2024-05',
     label: 'May 2024',
-    kind: 'RÉSUMÉ-REPORTED CERTIFICATE',
+    kind: 'PROFESSIONAL CERTIFICATION',
     title: 'A foundation in cybersecurity.',
     text: 'Cybersecurity Professional Certificate — Cognizance’24, IIT Roorkee.',
     project: '',
@@ -19,7 +19,7 @@ const milestones = [
   {
     date: '2025-06',
     label: 'June 2025',
-    kind: 'RÉSUMÉ-REPORTED INTERNSHIP',
+    kind: 'WEB DEVELOPMENT INTERNSHIP',
     title: 'Building for a working team.',
     text: 'Web Development Intern at Bull Machines Pvt. Ltd. Contributed to an Employee Task Management Dashboard using HTML, CSS, JavaScript, PHP, Apache and MySQL.',
     project: '',
@@ -64,6 +64,26 @@ export function Timeline() {
   );
   return (
     <>
+      <nav className="timeline-year-nav" aria-label="Explore milestones by year">
+        {['2024', '2025', '2026', '2027'].map((value) => (
+          <button
+            key={value}
+            aria-pressed={year === value}
+            onClick={() => setYear(year === value ? '' : value)}
+          >
+            {value}
+            <span>
+              {value === '2027'
+                ? 'Expected graduation'
+                : value === '2026'
+                  ? 'Public projects'
+                  : value === '2025'
+                    ? 'Internship'
+                    : 'Certification'}
+            </span>
+          </button>
+        ))}
+      </nav>
       <div className="timeline-controls">
         <label className="select-label">
           Project
@@ -100,7 +120,12 @@ export function Timeline() {
       </div>
       <div className="timeline-list">
         {visible.map((m) => (
-          <article key={m.title} className="timeline-entry">
+          <article
+            key={m.title}
+            className="timeline-entry"
+            id={`milestone-${m.date}-${m.project || 'profile'}`}
+            data-reveal
+          >
             <div className="timeline-date">
               <time dateTime={m.date}>{m.label}</time>
               <span>{m.kind}</span>
@@ -108,13 +133,44 @@ export function Timeline() {
             <div>
               <h2>{m.title}</h2>
               <p>{m.text}</p>
+              <details className="milestone-detail">
+                <summary>Explore this milestone</summary>
+                {m.project ? (
+                  <>
+                    <p>
+                      Explore the current reviewed implementation and its technical evidence. These
+                      technologies are not assigned historical start dates.
+                    </p>
+                    <div className="milestone-skills">
+                      {Object.keys(projects.find((p) => p.id === m.project)!.technologies)
+                        .slice(0, 5)
+                        .map((technology) => (
+                          <Link href="/connections" key={technology}>
+                            {technology}
+                          </Link>
+                        ))}
+                    </div>
+                    <Link className="text-link" href={`/work/${m.project}`}>
+                      Read the engineering story <ArrowUpRight size={15} />
+                    </Link>
+                  </>
+                ) : (
+                  <p>
+                    {m.date === '2025-06'
+                      ? 'The web development internship involved responsive interfaces, task recording, status tracking, MySQL operations and Apache deployment.'
+                      : m.date === '2027-05'
+                        ? 'Expected academic milestone, rather than a completed qualification. My focus is Computer Science and Engineering with Cybersecurity and Blockchain Technology.'
+                        : 'Professional certificate recorded in my public résumé. It is presented separately from the source-backed project graph.'}
+                  </p>
+                )}
+              </details>
               <a
                 className="source-link"
                 href={m.source}
                 target={m.source.startsWith('https:') ? '_blank' : undefined}
                 rel="noreferrer"
               >
-                {m.project ? 'Public repository' : 'Supplied résumé'}
+                {m.project ? 'Public repository' : 'Public résumé'}
                 <ArrowUpRight size={12} />
               </a>
               {m.project && (

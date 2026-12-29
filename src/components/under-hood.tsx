@@ -1,7 +1,7 @@
 'use client';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Copy, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Copy, Layers, Play, Pause, RotateCcw } from 'lucide-react';
 import type { Project } from '@/lib/types';
 import { sourceUrl } from '@/content/projects';
 import excerpts from '@/content/source-excerpts.json';
@@ -90,6 +90,24 @@ export function UnderHood({ project }: { project: Project }) {
   const [layer, setLayer] = useState(0);
   const [component, setComponent] = useState(0);
   const [lens, setLens] = useState(false);
+  const [tracing, setTracing] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!tracing || layer !== 1) return;
+    let visible = true;
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+    });
+    if (root.current) observer.observe(root.current);
+    const timer = setInterval(() => {
+      if (visible && !document.hidden)
+        setComponent((value) => (value + 1) % project.architecture.length);
+    }, 1800);
+    return () => {
+      clearInterval(timer);
+      observer.disconnect();
+    };
+  }, [tracing, layer, project.architecture.length]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const node = project.architecture[component];
   const keyboard = (event: KeyboardEvent, index: number) => {
@@ -106,14 +124,15 @@ export function UnderHood({ project }: { project: Project }) {
     if (next >= 0) {
       event.preventDefault();
       setLayer(next);
+      setTracing(false);
       tabs.current[next]?.focus();
     }
   };
   return (
-    <section className="under-hood" id="under-the-hood">
+    <section className="under-hood" id="under-the-hood" ref={root}>
       <div className="under-hood-heading">
         <div>
-          <span className="eyebrow">AN ENGINEERING CUTAWAY</span>
+          <span className="eyebrow">ENGINEERING X-RAY / FOUR LAYERS</span>
           <h2>
             Under the <em>Hood.</em>
           </h2>
@@ -136,7 +155,10 @@ export function UnderHood({ project }: { project: Project }) {
             aria-selected={layer === i}
             tabIndex={layer === i ? 0 : -1}
             aria-controls={`${project.id}-panel`}
-            onClick={() => setLayer(i)}
+            onClick={() => {
+              setLayer(i);
+              setTracing(false);
+            }}
             onKeyDown={(e) => keyboard(e, i)}
             className={layer === i ? 'active' : ''}
           >
@@ -236,6 +258,26 @@ export function UnderHood({ project }: { project: Project }) {
         )}
         {layer === 1 && (
           <>
+            <div className="architecture-playback">
+              <button
+                className="button button-secondary"
+                onClick={() => setTracing((value) => !value)}
+              >
+                {tracing ? <Pause size={16} /> : <Play size={16} />}{' '}
+                {tracing ? 'Pause architecture trace' : 'Trace architecture'}
+              </button>
+              <button
+                className="text-link"
+                aria-label="Reset architecture trace"
+                onClick={() => {
+                  setTracing(false);
+                  setComponent(0);
+                }}
+              >
+                <RotateCcw size={16} /> Reset
+              </button>
+              <span>Explanatory flow · no backend execution</span>
+            </div>
             <p className="layer-description">
               Select a component to inspect its responsibility and open the actual implementation.
               Arrows describe the verified primary flow; component details describe branches and
@@ -250,7 +292,10 @@ export function UnderHood({ project }: { project: Project }) {
                 <button
                   key={n.id}
                   className={`architecture-node ${i === component ? 'active' : ''}`}
-                  onClick={() => setComponent(i)}
+                  onClick={() => {
+                    setComponent(i);
+                    setTracing(false);
+                  }}
                   aria-pressed={i === component}
                 >
                   <span>0{i + 1}</span>

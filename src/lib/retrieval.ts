@@ -7,9 +7,22 @@ export function answerQuestion(input: string): Answer {
       text: 'Ask about a project, a technology, my education or availability.',
       sources: [],
     };
+  if (/strongest|core.*skill|technical skill/.test(q))
+    return {
+      text: 'My reviewed projects demonstrate Python and agent orchestration in Eco-Loop and AARTA, React / TypeScript and Spring Boot in Campus Marketplace, and Django / scikit-learn in the PCOS academic project. These are source-backed examples of use, rather than proficiency scores.',
+      sources: projects.map((p) => ({ label: p.name, href: `/work/${p.id}` })),
+    };
+  if (/sre|automation|devops|reliability/.test(q))
+    return {
+      text: 'Eco-Loop demonstrates deterministic checks before recorded HVAC actions, Docker packaging and an auditable control loop. Campus Marketplace uses Docker, GitHub Actions and Flyway for build, test and database delivery. These repository examples do not establish experience operating production SRE systems.',
+      sources: [
+        { label: 'Eco-Loop validation', href: sourceUrl(projects[0], 'worker/tools.py') },
+        { label: 'Marketplace delivery', href: '/work/campus-marketplace' },
+      ],
+    };
   if (/graduate|graduation|university|education|degree|cgpa/.test(q))
     return {
-      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: May 2027. The supplied résumé lists a CGPA of 7.85/10.`,
+      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: May 2027. CGPA: 7.85/10.`,
       sources: [
         { label: 'Public résumé', href: '/Prakalya-K-R-Resume.pdf' },
         { label: 'About Prakalya', href: '/about' },
@@ -25,7 +38,7 @@ export function answerQuestion(input: string): Answer {
     };
   if (/contact|email|opportunit|internship|available|location/.test(q))
     return {
-      text: `Prakalya is open to internships and graduate full-time opportunities. Preferred locations: ${profile.locations}. Reach her at ${profile.email}. Her supplied résumé also records a June 2025 web development internship at Bull Machines Pvt. Ltd.`,
+      text: `Prakalya is open to internships and graduate full-time opportunities. Preferred locations: ${profile.locations}. Reach her at ${profile.email}. In June 2025, she worked as a Web Development Intern at Bull Machines Pvt. Ltd on a responsive Employee Task Management Dashboard, MySQL operations and Apache deployment.`,
       sources: [
         { label: 'Contact & availability', href: '/contact' },
         { label: 'Résumé', href: '/resume' },

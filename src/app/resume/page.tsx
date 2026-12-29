@@ -113,8 +113,8 @@ export default function Resume() {
           </div>
         </section>
         <p className="small-note">
-          Professional facts follow the supplied résumé. Project case studies provide source
-          evidence, evaluation context and technical limitations.
+          Project case studies include source evidence, evaluation context and technical
+          limitations.
         </p>
       </section>
     </>
