@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { projects, disciplines } from '@/content/projects';
+import { projects, disciplines, profile } from '@/content/projects';
+import { resumeDocument, resumeProjects } from '@/content/profile';
 import type { Discipline } from '@/lib/types';
 
 const milestones = [
@@ -14,7 +15,7 @@ const milestones = [
     text: 'Cybersecurity Professional Certificate — Cognizance’24, IIT Roorkee.',
     project: '',
     disciplines: ['Cybersecurity'],
-    source: '/Prakalya-K-R-Resume.pdf',
+    source: resumeDocument.href,
   },
   {
     date: '2025-06',
@@ -24,7 +25,7 @@ const milestones = [
     text: 'Web Development Intern at Bull Machines Pvt. Ltd. Contributed to an Employee Task Management Dashboard using HTML, CSS, JavaScript, PHP, Apache and MySQL.',
     project: '',
     disciplines: ['Full-stack engineering', 'Software engineering'],
-    source: '/Prakalya-K-R-Resume.pdf',
+    source: resumeDocument.href,
   },
   ...projects.map((p) => ({
     date: p.published,
@@ -46,10 +47,10 @@ const milestones = [
     label: 'May 2027',
     kind: 'EXPECTED ACADEMIC MILESTONE',
     title: 'The next chapter.',
-    text: 'Expected B.Tech graduation from SASTRA Deemed to be University, specializing in Cybersecurity and Blockchain Technology.',
+    text: `Expected B.Tech graduation from ${profile.university}, specializing in ${profile.specialization}.`,
     project: '',
     disciplines: [],
-    source: '/Prakalya-K-R-Resume.pdf',
+    source: resumeDocument.href,
   },
 ];
 export function Timeline() {
@@ -133,6 +134,13 @@ export function Timeline() {
             <div>
               <h2>{m.title}</h2>
               <p>{m.text}</p>
+              {m.project && (
+                <p className="small-note">
+                  Résumé development period ·{' '}
+                  {resumeProjects[m.project as keyof typeof resumeProjects].period}.{' '}
+                  <a href={resumeDocument.href}>Updated résumé ↗</a>
+                </p>
+              )}
               <details className="milestone-detail">
                 <summary>Explore this milestone</summary>
                 {m.project ? (

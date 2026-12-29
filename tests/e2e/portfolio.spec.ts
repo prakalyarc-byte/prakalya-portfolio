@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { resumeDocument } from '../../src/content/profile';
 
 const slugs = ['eco-loop-building-agents', 'aarta', 'campus-marketplace', 'pcos-detection'];
 test('all public routes, metadata and downloadable assets respond', async ({ request }) => {
@@ -252,7 +253,7 @@ test('static graphics and reduced-motion experiences retain professional content
   await expect(page.locator('.fingerprint-canvas canvas')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Download résumé/ }).first()).toHaveAttribute(
     'href',
-    '/Prakalya-K-R-Resume.pdf',
+    resumeDocument.href,
   );
 });
 test('reviewed activity remains visible if integration fails', async ({ page }) => {

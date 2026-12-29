@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { profile, projects, technologies, sourceUrl } from '@/content/projects';
-import { experience, certification, resumeSkills } from '@/content/profile';
+import {
+  experience,
+  certification,
+  resumeSkills,
+  resumeDocument,
+  coursework,
+} from '@/content/profile';
 import { fingerprintPaths } from '@/lib/fingerprint';
 export const metadata: Metadata = {
   title: 'About',
@@ -44,8 +50,8 @@ export default function About() {
           </div>
           <div className="about-body">
             <p>
-              I’m Prakalya K R, a computer science student at SASTRA Deemed to be University,
-              specializing in Cybersecurity and Blockchain Technology.
+              I’m Prakalya K R, a computer science student at {profile.university}, specializing in
+              Cybersecurity and Blockchain Technology.
             </p>
             <p>
               My work explores intelligent agents, secure applications and applied machine learning.
@@ -66,13 +72,9 @@ export default function About() {
                 <br />
                 {profile.university}
                 <br />
-                CGPA: 7.85/10.
+                CGPA: {profile.cgpa}.
               </p>
-              <p>
-                Coursework includes Data Structures & Algorithms, Database Management Systems,
-                Computer Networks, Operating Systems, Design & Analysis of Algorithms, Machine
-                Learning and Linux Programming.
-              </p>
+              <p>Coursework includes {coursework.join(', ')}.</p>
               <Link className="source-link" href="/resume">
                 Professional résumé <ArrowUpRight size={12} />
               </Link>
@@ -155,7 +157,7 @@ export default function About() {
                 <strong>{s.label}:</strong> {s.value}
               </p>
             ))}
-            <a className="source-link" href="/Prakalya-K-R-Resume.pdf">
+            <a className="source-link" href={resumeDocument.href}>
               Résumé source ↗
             </a>
           </details>

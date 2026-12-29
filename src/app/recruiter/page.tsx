@@ -9,7 +9,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { profile } from '@/content/projects';
-import { experience, certification } from '@/content/profile';
+import { experience, certification, resumeDocument, resumeSkills } from '@/content/profile';
 import { RecruiterProjects } from '@/components/recruiter-projects';
 export const metadata: Metadata = {
   title: 'Recruiter View',
@@ -38,7 +38,7 @@ export default function Recruiter() {
             <Link className="button" href="/resume">
               View résumé <ArrowUpRight size={17} />
             </Link>
-            <a className="button button-secondary" href="/Prakalya-K-R-Resume.pdf" download>
+            <a className="button button-secondary" href={resumeDocument.href} download>
               Download PDF <Download size={17} />
             </a>
           </div>
@@ -75,7 +75,9 @@ export default function Recruiter() {
             <br />
             {profile.specialization}
           </p>
-          <p className="small-note">Expected graduation · May 2027</p>
+          <p className="small-note">
+            Expected graduation · {profile.graduationMonth} · CGPA {profile.cgpa}
+          </p>
         </article>
         <article>
           <span className="eyebrow">EXPERIENCE / {experience.date}</span>
@@ -134,6 +136,17 @@ export default function Recruiter() {
           Competencies are linked to reviewed implementation in the{' '}
           <Link href="/connections">Engineering Atlas</Link>, without proficiency scores.
         </p>
+        <details className="graph-text-list">
+          <summary>Skills from my updated résumé</summary>
+          {resumeSkills.map((skill) => (
+            <p className="small-note" key={skill.label}>
+              <strong>{skill.label}:</strong> {skill.value}
+            </p>
+          ))}
+          <a className="source-link" href={resumeDocument.href}>
+            Résumé source ↗
+          </a>
+        </details>
         <div className="personal-links">
           <Link className="text-link" href="/about">
             About me <ArrowUpRight size={16} />

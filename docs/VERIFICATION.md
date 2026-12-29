@@ -1,12 +1,22 @@
 # Verification
 
+## Updated résumé and LinkedIn — 29 December 2026
+
+The final user-provided `Resume.pdf`, with corrected Technical Skills typography, is authoritative for résumé content. Its public derivative has SHA-256 `121339fdb07c90e44a4b53d12f8bc4ee51d3159704f247a0a11faf0c61195de6`. All earlier résumé drafts are superseded. The private original remains unchanged in ignored `source-materials/` and is excluded from Git and deployment.
+
+The public PDF remains one page. The phone text, telephone annotation and associated separator were removed. The four remaining contact fields were reflowed and horizontally centered with consistent 8-point separator spacing, using the original embedded contact fonts and font size. Their clickable rectangles were rebuilt to follow the relocated text; all eight non-phone link destinations and the project-link rectangles were preserved. Native PDF reading order remains name, contacts, education and body. Every body text span retains its original font and size, with geometry equivalent within 0.001 point. Raster comparison at 144 dpi found identical pixels outside the contact row, including the corrected Technical Skills section. Extracted text, metadata, PDF objects and decompressed streams were checked for the removed phone value. The final PDF was visually reviewed, and its LinkedIn URI is exactly `https://www.linkedin.com/in/prakalya-k-r/`.
+
+The shared profile, About, résumé page, Recruiter View, contact links, structured data, local assistant and résumé project periods use the updated content. Résumé-listed skills remain separate from source-backed graph relationships. Versioned download links use the new public hash while the existing PDF URL continues to serve the replacement. Regression coverage checks public PDF integrity, both download URLs, all LinkedIn destinations, local retrieval, project periods and private-file 404 responses.
+
+Final local checks passed: TypeScript, ESLint, 42 unit tests, content validation, production build and six focused desktop/mobile browser cases. The complete existing Phase 2 suite is retained alongside the new résumé cases, for 66 browser cases in CI.
+
 ## Phase 2 refinement — 29 December 2026
 
 The current refinement passed TypeScript, ESLint, 38 unit tests, content validation and a production build with 52 prerendered pages/assets, including 28 graph-derived artwork routes and four project sharing images. `npm audit` reports zero known vulnerabilities. No package dependencies changed.
 
 All 62 desktop/mobile browser cases passed. A subsequent normal Atlas screenshot comparison passed, followed by four final responsive and visual cases after correcting two narrow selector layouts. Tests cover all original features and the new Atlas, Recruiter View, reset controls, theme persistence, route transitions and technology spotlight. Atlas label rectangles were checked at all nine requested widths. Overflow regression checks also include the 320px archive and 844×390 landscape Evolution layout.
 
-The public résumé SHA-256 remains `0622d794cb9ac653398698ba85c42702ed062626064b20802f5830008ff385f8`, matching the Phase 1 privacy-reviewed PDF. Private material and credentials remain ignored. See [Phase 2](PHASE2.md) for changes, rendered review, dependency choices and rollback.
+The initial Phase 2 public résumé has since been replaced by the updated, phone-redacted derivative documented above. Private material and credentials remain ignored. See [Phase 2](PHASE2.md) for changes, rendered review, dependency choices and rollback.
 
 ### Final local measurements
 
