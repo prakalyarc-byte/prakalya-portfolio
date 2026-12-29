@@ -8,6 +8,8 @@ Short desktop layouts now prioritize the name, engineering focus, description an
 
 The deterministic WebGL fingerprint assembles filaments into project bundles before settling, with spring-integrated pointer depth and rotation. Existing controls, technology selection, SVG fallback, pause/reset and accessible project buttons remain. Project forms preserve ridge identity as the geometry changes; the marketplace study separates five software layers. Project-colored illustrative flow markers follow the active form. These are artistic representations, separate from recorded telemetry, real application captures and evaluation data. Rendering remains limited in pixel ratio and cadence, suspended offscreen/when hidden, and disposed on unmount. Reduced motion defaults to the SVG alternative. Native scroll choreography and progressive shared-image transitions preserve ordinary navigation and browser history.
 
+Browsers supporting native `content-visibility` defer layout and painting of distant project cards and homepage reading sections. Their server-rendered content remains in the document; routing, search, accessibility alternatives and controls retain their implementations. The hero renders immediately. Printing explicitly restores full rendering, and browsers without support use the original layout behavior.
+
 ## New evidence experiences
 
 ![Decision Journal, captured from the production build](screenshots/phase3-journal.png)

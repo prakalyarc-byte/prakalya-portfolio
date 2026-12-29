@@ -1,4 +1,30 @@
 ﻿/* Phase 3: a common visual language for the exhibition and evidence readers. */
+@supports (content-visibility: auto) {
+  .project-feature,
+  .atlas-entrance,
+  .journal-entrance,
+  .explore-band,
+  .notes-entrance,
+  .behind-mind,
+  .conversation-section,
+  .activity-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 850px;
+  }
+}
+@media print {
+  .project-feature,
+  .atlas-entrance,
+  .journal-entrance,
+  .explore-band,
+  .notes-entrance,
+  .behind-mind,
+  .conversation-section,
+  .activity-section {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
 .exhibition-hero .hero-main {
   padding-block: 32px;
 }

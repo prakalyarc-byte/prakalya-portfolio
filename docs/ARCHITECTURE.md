@@ -18,6 +18,8 @@ The renderer loads Three.js after the readable first render. It reuses buffer ge
 
 The optional scroll narrative uses ordinary IntersectionObserver events and a sticky visual. The same project selection can be made with keyboard-operable buttons. There is no scroll interception or forced scroll progression.
 
+Native `content-visibility: auto` defers distant project-card and homepage-section layout in supporting browsers, with an intrinsic-size placeholder. It does not conditionally remove source content or replace interactive components. The hero and sticky transformation narrative are excluded; print overrides restore full rendering.
+
 Phase 2 uses nested open whorl curves rather than intersecting project loops. Every evidenced edge retains its stable project / technology identity and three ridges across all five forms. Assembly uses geometry draw ranges, with four project beacons and screen-projected pointer selection. HTML project controls and tooltips provide equivalent touch and keyboard access. The technology spotlight has prerendered SVG variants as well as WebGL highlighting. Reduced motion starts with the static view; explicit 3D opt-in remains available.
 
 ## Engineering Atlas
