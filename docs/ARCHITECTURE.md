@@ -22,9 +22,19 @@ Phase 2 uses nested open whorl curves rather than intersecting project loops. Ev
 
 ## Engineering Atlas
 
+Phase 3 adds `src/lib/constellation-layout.ts`: a deterministic measured-rectangle search around project barycenters. It reserves project hubs first and places other nodes near their evidenced relationships without adding graph edges. Narrow screens retain the focused touch layout; the categorized map and list remain separate presentation choices.
+
 `src/lib/atlas-layout.ts` packs category groups from measured DOM node and heading rectangles. `ResizeObserver` and font readiness update those measurements when text wraps or a container changes width. The layout keeps measured nodes apart instead of estimating text around fixed SVG points. Focused subgraphs reduce edge clutter; navigation categories do not create new evidence relationships.
 
 The map has selection, project expansion, category / text / role filtering, pan, keyboard navigation, zoom, fit and reset. A normal HTML evidence panel stacks on narrower screens. A categorized, collapsible list provides an equivalent alternative. Geometry invariants and browser label-bound checks cover the requested viewport widths; separate browser screenshot baselines track the focused map in both themes.
+
+## Decision records, comparisons and notes
+
+`src/content/journal.ts` connects eight implementation analyses and four editorial notes to existing reviewed decision records. `decisionEvidence` resolves the commit-pinned source rather than duplicating source URLs. Every analytical alternative is distinguished from a documented comparison. Personal intent is not reconstructed.
+
+`src/content/comparison.ts` derives fifteen comparison dimensions from reviewed technology, architecture, evaluation and limitation records. The interactive table computes presence across the selected projects, while shared technologies use the original technology IDs. A missing cell means evidence was not recorded for that dimension. Role personalization uses the existing interest provider.
+
+The new `/decisions`, `/compare`, `/notes` and note detail routes are statically rendered around small client interactions. Navigation, assistant retrieval and sitemap entries use the same content. The genuine walkthrough is a self-hosted optimized derivative with WebVTT and a descriptive transcript; it loads media only on demand.
 
 ## Presentation and routing
 

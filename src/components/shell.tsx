@@ -10,6 +10,7 @@ export const navigation = [
   { href: '/work', label: 'Work' },
   { href: '/explore', label: 'Explore' },
   { href: '/connections', label: 'Atlas' },
+  { href: '/decisions', label: 'Journal' },
   { href: '/about', label: 'About' },
   { href: '/recruiter', label: 'Recruiter View' },
   { href: '/resume', label: 'Résumé' },
@@ -24,6 +25,16 @@ const searchPages = [
     detail: 'Engineering graph, technology evidence and relationships',
   },
   { href: '/evolution', label: 'Evolution', detail: 'Verified project publication milestones' },
+  {
+    href: '/compare',
+    label: 'Project Comparison',
+    detail: 'Shared capabilities, architecture, evidence and role-based comparison',
+  },
+  {
+    href: '/notes',
+    label: 'Engineering Notes',
+    detail: 'Implementation studies: safety, ownership, evaluation and confidence',
+  },
   { href: '/resume', label: 'Résumé', detail: 'Download the public professional résumé' },
   ...navigation.map((n) => ({ ...n, detail: n.label })),
 ].filter((page, index, all) => all.findIndex((other) => other.href === page.href) === index);
@@ -193,6 +204,9 @@ export function Footer() {
           <Link href="/work">Selected work</Link>
           <Link href="/connections">Connections</Link>
           <Link href="/evolution">Evolution</Link>
+          <Link href="/decisions">Decision Journal</Link>
+          <Link href="/compare">Project Comparison</Link>
+          <Link href="/notes">Engineering Notes</Link>
           <Link href="/resume">Résumé</Link>
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight size={13} />

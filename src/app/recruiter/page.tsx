@@ -75,9 +75,7 @@ export default function Recruiter() {
             <br />
             {profile.specialization}
           </p>
-          <p className="small-note">
-            Expected graduation · {profile.graduationMonth}
-          </p>
+          <p className="small-note">Expected graduation · {profile.graduationMonth}</p>
         </article>
         <article>
           <span className="eyebrow">EXPERIENCE / {experience.date}</span>
@@ -112,6 +110,14 @@ export default function Recruiter() {
           </Link>
         </div>
         <RecruiterProjects />
+        <div className="recruiter-reading-links">
+          <Link className="text-link" href="/compare">
+            Compare verified capabilities ↗
+          </Link>
+          <Link className="text-link" href="/decisions">
+            Inside the engineering decisions ↗
+          </Link>
+        </div>
       </section>
       <section className="recruiter-skills section-shell">
         <h2>Core technical competencies</h2>

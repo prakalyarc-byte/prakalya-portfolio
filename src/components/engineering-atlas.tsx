@@ -12,6 +12,7 @@ import {
 } from '@/lib/atlas-layout';
 import { projects, projectById } from '@/content/projects';
 import { InterestPicker } from './interest-picker';
+import { layoutConstellation } from '@/lib/constellation-layout';
 import { useInterest } from './providers';
 
 export function EngineeringAtlas() {
@@ -19,6 +20,7 @@ export function EngineeringAtlas() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<AtlasCategory | ''>('');
   const [focused, setFocused] = useState(true);
+  const [constellation, setConstellation] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [width, setWidth] = useState(720);
   const [measured, setMeasured] = useState<Record<string, AtlasSize>>({});
@@ -47,9 +49,12 @@ export function EngineeringAtlas() {
         (n.kind === 'project' &&
           graphNodes.some((t) => atlasCategory(t) === category && connectedNodes(t.id).has(n.id)))
       );
-    return !focused || active.has(n.id) || n.id === selected;
+    return (
+      (constellation && width < 600 ? false : !focused) || active.has(n.id) || n.id === selected
+    );
   });
   const visibleKey = visible.map((n) => n.id).join('|');
+  const isFocused = focused || (constellation && width < 600);
   useEffect(() => {
     const root = canvas.current;
     if (!root) return;
@@ -73,8 +78,11 @@ export function EngineeringAtlas() {
       alive = false;
       observer.disconnect();
     };
-  }, [visibleKey]);
-  const layout = layoutAtlas(visible, measured, width);
+  }, [visibleKey, constellation]);
+  const layout =
+    constellation && width >= 600
+      ? layoutConstellation(visible, measured, width)
+      : layoutAtlas(visible, measured, width);
   const positions = new Map(layout.boxes.map((b) => [b.id, b]));
   const ready = visible.every((n) => measured[n.id]);
   const nodeWidth = layout.columnWidth - 24;
@@ -90,7 +98,8 @@ export function EngineeringAtlas() {
     setShowAllEdges(false);
     canvas.current?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
-  const scale = (next: number) => setZoom(Math.max(0.75, Math.min(1.6, next)));
+  const scale = (next: number) =>
+    setZoom(Math.max(constellation ? 0.4 : 0.75, Math.min(1.6, next)));
   const nodeRefs = useMemo(
     () =>
       new Map<string, (el: HTMLButtonElement | null) => void>(
@@ -105,7 +114,30 @@ export function EngineeringAtlas() {
     [],
   );
   return (
-    <div className="engineering-atlas">
+    <div className={`engineering-atlas ${constellation ? 'constellation-mode' : ''}`}>
+      <div className="atlas-mode-switch" role="group" aria-label="Atlas presentation">
+        <button aria-pressed={!constellation} onClick={() => setConstellation(false)}>
+          Categorized map
+        </button>
+        <button
+          aria-pressed={constellation}
+          onClick={() => {
+            setConstellation(true);
+            setFocused(false);
+            setQuery('');
+            setCategory('');
+            setZoom(1);
+          }}
+        >
+          Constellation View
+        </button>
+      </div>
+      {constellation && (
+        <p className="small-note constellation-guidance">
+          Project hubs anchor a measured constellation. Select one relationship at a time. On narrow
+          screens, the same evidence uses the touch-friendly focused map.
+        </p>
+      )}
       <details className="atlas-lens">
         <summary>Personalize the map by engineering role</summary>
         <InterestPicker />
@@ -149,8 +181,8 @@ export function EngineeringAtlas() {
         <div className="graph-panel atlas-panel">
           <div className="atlas-controls" role="group" aria-label="Graph view controls">
             <button
-              className={focused ? 'active' : ''}
-              aria-pressed={focused}
+              className={isFocused ? 'active' : ''}
+              aria-pressed={isFocused}
               onClick={() => {
                 setFocused(true);
                 setQuery('');
@@ -160,9 +192,10 @@ export function EngineeringAtlas() {
               <Focus size={16} /> Focus
             </button>
             <button
-              className={!focused ? 'active' : ''}
-              aria-pressed={!focused}
+              className={!isFocused ? 'active' : ''}
+              aria-pressed={!isFocused}
               onClick={() => {
+                if (constellation && width < 600) setConstellation(false);
                 setFocused(false);
                 setQuery('');
                 setCategory('');
@@ -181,7 +214,7 @@ export function EngineeringAtlas() {
               <button
                 aria-label="Fit graph to screen"
                 onClick={() => {
-                  scale(Math.min(1, 640 / layout.height));
+                  scale(Math.min(1, width / layout.width, 620 / layout.height));
                   canvas.current?.scrollTo({ top: 0, left: 0 });
                 }}
               >
@@ -309,7 +342,19 @@ export function EngineeringAtlas() {
                       className={`atlas-node ${n.kind === 'project' ? 'atlas-project' : ''} ${n.id === selected ? 'selected' : ''} ${emphasized && roleMatch ? 'related' : 'subdued'}`}
                       key={n.id}
                       data-node-id={n.id}
-                      style={{ left: box.x, top: box.y, width: nodeWidth }}
+                      style={
+                        {
+                          left: box.x,
+                          top: box.y,
+                          width:
+                            constellation && width >= 600
+                              ? n.kind === 'project'
+                                ? 184
+                                : 164
+                              : nodeWidth,
+                          '--node-accent': projectById(n.id)?.accent ?? 'var(--accent)',
+                        } as React.CSSProperties
+                      }
                       aria-pressed={n.id === selected}
                       title={`${n.label} · ${connectedNodes(n.id).size - 1} source-backed connections`}
                       onClick={() => choose(n.id)}

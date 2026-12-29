@@ -1,5 +1,6 @@
 import { profile, projects, sourceUrl, techName } from '@/content/projects';
 import { resumeDocument, resumeSkills, resumeProjects, experience } from '@/content/profile';
+import { decisions, decisionEvidence } from '@/content/journal';
 export type Answer = { text: string; sources: { label: string; href: string }[] };
 export function answerQuestion(input: string): Answer {
   const q = input.trim().slice(0, 400).toLowerCase();
@@ -16,6 +17,42 @@ export function answerQuestion(input: string): Answer {
     return {
       text: 'Ask about a project, a technology, my education or availability.',
       sources: [],
+    };
+  if (/compar(?:e|ison)|shared capabilit|distinct capabilit/.test(q))
+    return {
+      text: 'Project Comparison places the four reviewed projects side by side across languages, architecture, AI, security, delivery and evaluation. Shared technologies come directly from the source-backed graph; no proficiency scores are assigned.',
+      sources: [
+        { label: 'Compare projects', href: '/compare' },
+        { label: 'Engineering Atlas', href: '/connections' },
+      ],
+    };
+  if (/engineering notes|technical (?:writing|notes)|read.*notes/.test(q))
+    return {
+      text: 'Engineering Notes contains source-linked implementation readings on agent permission boundaries, authentication and ownership, model evaluation, and confidence with evidence. They analyze the reviewed work without inferring undocumented personal intent.',
+      sources: [{ label: 'Engineering Notes', href: '/notes' }],
+    };
+  if (
+    /decision|trade.?off|chosen approach|architectural choice/.test(q) &&
+    !/validate.*decision/.test(q)
+  ) {
+    const project = projects.find((p) => q.includes(p.id.split('-')[0]));
+    const records = decisions.filter((d) => !project || d.project === project.id).slice(0, 2);
+    return {
+      text:
+        records
+          .map((d) => {
+            const { record } = decisionEvidence(d);
+            return `${record.text} ${d.tradeoff}`;
+          })
+          .join(' ') +
+        ' These are implementation analyses; undocumented personal reasoning is not inferred.',
+      sources: records.map((d) => ({ label: d.question, href: `/decisions#${d.id}` })),
+    };
+  }
+  if (/constellation/.test(q))
+    return {
+      text: 'Constellation View is an optional presentation of the same reviewed project–technology graph. Project hubs and measured labels preserve its evidence; narrow screens use a touch-friendly focused map. Python connects Eco-Loop, AARTA and PCOS Detection.',
+      sources: [{ label: 'Engineering Atlas', href: '/connections' }],
     };
   if (/linkedin|linked.in|professional (?:profile|network)/.test(q))
     return {
