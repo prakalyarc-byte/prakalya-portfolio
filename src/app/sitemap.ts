@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '@/content/projects';
+import { notes } from '@/content/journal';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '',
@@ -11,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/resume',
     '/recruiter',
     '/contact',
+    '/decisions',
+    '/compare',
+    '/notes',
+    ...notes.map((n) => `/notes/${n.slug}`),
     ...projects.map((p) => `/work/${p.id}`),
   ].map((path) => ({
     url: `https://prakalya.dev${path}`,

@@ -8,6 +8,8 @@ import { resumeDocument, resumeProjects } from '@/content/profile';
 import { UnderHood } from '@/components/under-hood';
 import { ProjectArt } from '@/components/project-art';
 import { Experiment } from '@/components/experiments';
+import { DecisionJournal } from '@/components/decision-journal';
+import { ProjectWalkthrough } from '@/components/project-walkthrough';
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.id }));
 }
@@ -162,6 +164,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
         </section>
         <UnderHood project={p} />
+        <ProjectWalkthrough project={p.id} />
         <section className="case-section">
           <span className="eyebrow">02 / BEHIND THE BUILD</span>
           <div>
@@ -192,6 +195,22 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <div className="experiment-shell">
             <Experiment project={p.id} />
           </div>
+        </section>
+        <section className="case-journal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">INSIDE MY DECISIONS</span>
+              <h2>
+                The trade-offs,
+                <br />
+                <em>made visible.</em>
+              </h2>
+            </div>
+            <Link className="text-link" href="/compare">
+              Compare this project ↗
+            </Link>
+          </div>
+          <DecisionJournal compact project={p.id} />
         </section>
         <section className="case-section" style={{ marginTop: 50 }}>
           <span className="eyebrow">04 / WHAT COMES NEXT</span>

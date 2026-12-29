@@ -132,6 +132,18 @@ export function Fingerprint({
         });
         const beacons = new THREE.Points(beaconGeometry, beaconMaterial);
         group.add(beacons);
+        const flowGeometry = new THREE.BufferGeometry();
+        const flowPositions = new Float32Array(24 * 3);
+        flowGeometry.setAttribute('position', new THREE.Float32BufferAttribute(flowPositions, 3));
+        const flowMaterial = new THREE.PointsMaterial({
+          size: 0.025,
+          transparent: true,
+          opacity: 0.8,
+          depthWrite: false,
+          color: '#6660dc',
+        });
+        const flow = new THREE.Points(flowGeometry, flowMaterial);
+        group.add(flow);
         const projected = new THREE.Vector3();
         const liftColor = lines[0].line.material.color.clone().set('#ffffff');
         const assemblyStart = performance.now();
@@ -145,10 +157,13 @@ export function Fingerprint({
         let lastY = 0;
         let yaw = -0.32;
         let pitch = 0.2;
+        let yawVelocity = 0,
+          pitchVelocity = 0;
         let hoverX = 0,
           hoverY = 0,
           interactionFrames = 0;
         let lastTime = 0;
+        let flowTime = 0;
         let lastDraw = 0;
         let morphFrames = 0;
         let lastReset = state.current.resetKey;
@@ -179,6 +194,8 @@ export function Fingerprint({
             lastReset = state.current.resetKey;
             yaw = -0.32;
             pitch = 0.2;
+            yawVelocity = 0;
+            pitchVelocity = 0;
             hoverX = 0;
             hoverY = 0;
             group.rotation.set(0.2, -0.32, -0.27);
@@ -192,16 +209,36 @@ export function Fingerprint({
           const assembly =
             reduced.matches || state.current.paused
               ? 1
-              : Math.min(1, (time - assemblyStart) / 1500);
+              : Math.min(1, (time - assemblyStart) / 2600);
+          element.dataset.assembly = assembly < 1 ? 'forming' : 'settled';
           const darkTheme = document.documentElement.dataset.theme === 'dark';
           const appearance = `${state.current.form}:${state.current.technology}:${state.current.active.join(',')}:${darkTheme}`;
           const appearanceChanged = appearance !== lastAppearance;
           lastAppearance = appearance;
+          if (appearanceChanged) {
+            flowMaterial.color.set(
+              projects.find((p) => p.id === state.current.form)?.accent ?? '#6660dc',
+            );
+            if (darkTheme) flowMaterial.color.lerp(liftColor, 0.35);
+          }
           lines.forEach(({ line, project }, index) => {
             const attr = line.geometry.attributes.position;
             const array = attr.array as Float32Array;
             const points = target[index].points;
-            if (morphFrames > 0)
+            if (assembly < 1) {
+              const projectIndex = projects.findIndex((p) => p.id === project);
+              const phase = Math.max(0, Math.min(1, (assembly - projectIndex * 0.055) / 0.78));
+              const settle = phase * phase * (3 - 2 * phase);
+              const separation = (1 - settle) * 0.7;
+              for (let j = 0; j < points.length; j++) {
+                array[j * 3] = points[j][0] + Math.cos((projectIndex * Math.PI) / 2) * separation;
+                array[j * 3 + 1] =
+                  points[j][1] * (0.6 + settle * 0.4) +
+                  Math.sin((projectIndex * Math.PI) / 2) * separation;
+                array[j * 3 + 2] = points[j][2] + Math.sin(index * 0.37) * (1 - settle) * 0.65;
+              }
+              attr.needsUpdate = true;
+            } else if (morphFrames > 0)
               for (let j = 0; j < points.length; j++)
                 for (let k = 0; k < 3; k++) {
                   const at = j * 3 + k;
@@ -243,10 +280,39 @@ export function Fingerprint({
           });
           beaconGeometry.attributes.position.needsUpdate = true;
           beaconMaterial.opacity = assembly * 0.9;
+          if (!state.current.paused && !reduced.matches) flowTime += dt;
+          flow.visible = state.current.form !== 'fingerprint' && assembly >= 1;
+          if (flow.visible) {
+            const paths = lines
+              .filter((f) => f.project === state.current.form)
+              .map((f) => f.line.geometry.attributes.position.array);
+            if (paths.length)
+              for (let i = 0; i < 24; i++) {
+                const position =
+                  ((flowTime / 14 + i / 24) % 1) * (paths[i % paths.length].length / 3 - 1);
+                const first = Math.floor(position),
+                  second = Math.min(first + 1, paths[i % paths.length].length / 3 - 1),
+                  mix = position - first;
+                const points = paths[i % paths.length];
+                for (let k = 0; k < 3; k++)
+                  flowPositions[i * 3 + k] =
+                    points[first * 3 + k] * (1 - mix) + points[second * 3 + k] * mix;
+              }
+            flowGeometry.attributes.position.needsUpdate = true;
+          }
           if (morphFrames > 0) morphFrames--;
           if (!state.current.paused && !reduced.matches && !dragging) yaw += dt * 0.065;
-          group.rotation.y += (yaw + state.current.rotation + hoverX - group.rotation.y) * 0.08;
-          group.rotation.x += (pitch + hoverY - group.rotation.x) * 0.08;
+          if (reduced.matches) {
+            group.rotation.y = yaw + state.current.rotation;
+            group.rotation.x = pitch;
+          } else {
+            yawVelocity +=
+              ((yaw + state.current.rotation + hoverX - group.rotation.y) * 65 - yawVelocity * 15) *
+              dt;
+            pitchVelocity += ((pitch + hoverY - group.rotation.x) * 65 - pitchVelocity * 15) * dt;
+            group.rotation.y += yawVelocity * dt;
+            group.rotation.x += pitchVelocity * dt;
+          }
           if (interactionFrames > 0) interactionFrames--;
           renderer.render(scene, camera);
           // Low-power cadence, with no work scheduled when offscreen or hidden.
@@ -407,6 +473,8 @@ export function Fingerprint({
           forms.clear();
           beaconGeometry.dispose();
           beaconMaterial.dispose();
+          flowGeometry.dispose();
+          flowMaterial.dispose();
         };
       } catch {
         /* The server-rendered SVG remains available. */

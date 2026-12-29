@@ -71,8 +71,6 @@ export default function About() {
                 {profile.specialization}
                 <br />
                 {profile.university}
-                <br />
-                CGPA: {profile.cgpa}.
               </p>
               <p>Coursework includes {coursework.join(', ')}.</p>
               <Link className="source-link" href="/resume">

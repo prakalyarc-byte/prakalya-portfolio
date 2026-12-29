@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ProjectList } from '@/components/project-list';
+import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Selected work',
   description:
@@ -20,6 +21,14 @@ export default function Work() {
           Different problems. Connected thinking. A closer look at the systems I’ve built, the
           decisions behind them, and the evidence that keeps the story honest.
         </p>
+        <div className="personal-links">
+          <Link className="text-link" href="/compare">
+            Compare the four projects ↗
+          </Link>
+          <Link className="text-link" href="/decisions">
+            Explore engineering decisions ↗
+          </Link>
+        </div>
       </section>
       <section className="page-content section-shell work-page">
         <ProjectList archive />

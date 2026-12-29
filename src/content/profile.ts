@@ -1,8 +1,8 @@
 import type { ProjectId } from '@/lib/types';
 
 export const resumeDocument = {
-  href: '/Prakalya-K-R-Resume.pdf?v=121339fdb07c',
-  sha256: '121339fdb07c90e44a4b53d12f8bc4ee51d3159704f247a0a11faf0c61195de6',
+  href: '/Prakalya-K-R-Resume.pdf?v=a040d680b8ec',
+  sha256: 'a040d680b8ec1120e9cda904ac3f70d54bbf560c61179895d46385143b7d9b9a',
 };
 
 export const experience = {

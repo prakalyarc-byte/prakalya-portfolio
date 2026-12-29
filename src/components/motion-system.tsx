@@ -10,6 +10,16 @@ export function MotionSystem() {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     if (media.matches) return;
     const animations: Animation[] = [];
+    const surfaces = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          (entry.target as HTMLElement).dataset.motionActive = String(entry.isIntersecting);
+        }),
+      { rootMargin: '50px' },
+    );
+    document
+      .querySelectorAll('.engineering-atlas,.morph-story')
+      .forEach((el) => surfaces.observe(el));
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -31,6 +41,7 @@ export function MotionSystem() {
     media.addEventListener('change', stop);
     return () => {
       observer.disconnect();
+      surfaces.disconnect();
       animations.forEach((a) => a.cancel());
       media.removeEventListener('change', stop);
     };

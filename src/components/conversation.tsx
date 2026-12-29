@@ -45,6 +45,8 @@ export function Conversation() {
             'What is your internship experience?',
             'Which projects demonstrate SRE or automation skills?',
             'Where can I find your LinkedIn profile?',
+            'Which engineering trade-offs can I explore?',
+            'Compare the projects',
           ].map((q) => (
             <button key={q} onClick={() => ask(q)}>
               {q}

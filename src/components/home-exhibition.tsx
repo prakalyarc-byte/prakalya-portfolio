@@ -17,6 +17,7 @@ import { Conversation } from './conversation';
 import { Activity } from './activity';
 import { projects, profile, sourceUrl } from '@/content/projects';
 import { experience, certification, resumeDocument } from '@/content/profile';
+import { decisions, decisionEvidence, notes } from '@/content/journal';
 
 export function HomeExhibition() {
   const glimpses = [
@@ -201,6 +202,56 @@ export function HomeExhibition() {
           </span>
         </Link>
       </section>
+      <section className="journal-entrance section-shell" id="inside-my-decisions">
+        <div className="section-heading" data-reveal>
+          <div>
+            <span className="eyebrow">INSIDE MY DECISIONS</span>
+            <h2>
+              Beyond the build.
+              <br />
+              <em>Inside the reasoning.</em>
+            </h2>
+          </div>
+          <div className="heading-aside">
+            <p>Trace a boundary, weigh a trade-off, follow the evidence.</p>
+            <Link className="text-link" href="/decisions">
+              Open the decision journal <ArrowUpRight size={17} />
+            </Link>
+          </div>
+        </div>
+        <div className="journal-preview-grid">
+          {decisions
+            .filter((_, i) => i % 2 === 0)
+            .map((d, i) => {
+              const { project: p } = decisionEvidence(d);
+              return (
+                <Link
+                  key={d.id}
+                  href={`/decisions#${d.id}`}
+                  className="journal-preview-card"
+                  style={{ '--project-accent': p.accent } as React.CSSProperties}
+                >
+                  <span className="eyebrow">
+                    0{i + 1} / {p.name}
+                  </span>
+                  <h3>{d.question}</h3>
+                  <span>
+                    Implementation analysis <ArrowUpRight size={17} />
+                  </span>
+                </Link>
+              );
+            })}
+        </div>
+        <div className="comparison-invitation">
+          <p>
+            <span className="eyebrow">FOUR PROJECTS. CONNECTED CAPABILITIES.</span>
+            <strong>See what the systems share.</strong>
+          </p>
+          <Link href="/compare" className="button button-secondary">
+            Compare the projects <ArrowUpRight size={17} />
+          </Link>
+        </div>
+      </section>
       <section className="explore-band section-shell" data-reveal>
         <div className="section-heading">
           <div>
@@ -240,6 +291,31 @@ export function HomeExhibition() {
                 </small>
               </span>
               <ArrowUpRight size={24} />
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="notes-entrance section-shell" data-reveal>
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">ENGINEERING NOTES</span>
+            <h2>
+              Ideas worth
+              <br />
+              <em>taking apart.</em>
+            </h2>
+          </div>
+          <Link className="text-link" href="/notes">
+            Read all four notes <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="home-notes">
+          {notes.slice(0, 2).map((n, i) => (
+            <Link href={`/notes/${n.slug}`} key={n.slug}>
+              <span className="eyebrow">NOTE 0{i + 1} / IMPLEMENTATION STUDY</span>
+              <h3>{n.title}</h3>
+              <p>{n.question}</p>
+              <ArrowUpRight size={22} />
             </Link>
           ))}
         </div>

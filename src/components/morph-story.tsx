@@ -11,6 +11,12 @@ const notes = [
   'A software cutaway. Connected layers trace the interface, API, service and relational data.',
   'A branching data field. Features flow through a classical machine learning pipeline.',
 ];
+const studyNames = [
+  'The Living Building',
+  'The Intelligence Network',
+  'The Software Ecosystem',
+  'Intelligence from Data',
+];
 export function MorphStory() {
   const root = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<Form>('fingerprint');
@@ -46,7 +52,12 @@ export function MorphStory() {
       </div>
       <div className="morph-chapters">
         {projects.map((p, i) => (
-          <article key={p.id} data-morph={p.id} className={form === p.id ? 'active' : ''}>
+          <article
+            key={p.id}
+            data-morph={p.id}
+            className={form === p.id ? 'active' : ''}
+            style={{ '--project-accent': p.accent } as React.CSSProperties}
+          >
             <span className="eyebrow">
               STUDY 0{i + 1} / {p.category.split(' / ')[0]}
             </span>
@@ -59,6 +70,7 @@ export function MorphStory() {
               <ArrowUpRight size={21} />
             </button>
             <p>{notes[i]}</p>
+            <strong className="eyebrow">{studyNames[i]}</strong>
             <div className="chapter-flow" aria-label={`${p.name} architecture preview`}>
               {p.architecture.slice(0, 4).map((node, index) => (
                 <a
@@ -74,6 +86,15 @@ export function MorphStory() {
                 </a>
               ))}
             </div>
+            <p className="small-note">
+              {p.id === 'eco-loop-building-agents'
+                ? 'Conceptual building geometry. Recorded telemetry and energy trajectories are available in the replay; the current provider settings are a separate configuration.'
+                : p.id === 'aarta'
+                  ? 'Simulated research scope. Agent flows are illustrative and execute no security tools.'
+                  : p.id === 'campus-marketplace'
+                    ? 'An architectural cutaway. The case study retains genuine application captures and backend authorization evidence.'
+                    : 'An academic ML workflow. Feature selection and holdout limitations remain visible; no clinical inference is provided.'}
+            </p>
             <Link className="text-link" href={`/work/${p.id}`}>
               Follow the engineering
               <ArrowUpRight size={13} />

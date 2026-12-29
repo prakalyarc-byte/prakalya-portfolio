@@ -5,7 +5,7 @@ import type { ProjectId } from './types';
 export type Point = [number, number, number];
 export type Form = 'fingerprint' | ProjectId;
 export type Filament = { project: ProjectId; technology: string; points: Point[] };
-const artVersion = stableHash('exhibition-v3:' + projects.map((p) => p.commit).join(':')).toString(
+const artVersion = stableHash('exhibition-v4:' + projects.map((p) => p.commit).join(':')).toString(
   36,
 );
 export const artUrl = (form: Form, technology = '') =>
@@ -61,13 +61,13 @@ export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filamen
             ];
           }
           if (form === 'campus-marketplace') {
-            const layer = Math.floor(seed * 4);
+            const layer = Math.floor(seed * 5);
             const squircleX = Math.sign(Math.cos(t)) * Math.pow(Math.abs(Math.cos(t)), 0.24);
             const squircleY = Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 0.24);
             return [
               squircleX * (0.9 + band),
-              squircleY * (0.56 + band) + (layer - 1.5) * 0.36,
-              (layer - 1.5) * 0.48 + seed * 0.12,
+              squircleY * (0.56 + band) + (layer - 2) * 0.32,
+              (layer - 2) * 0.42 + seed * 0.12,
             ];
           }
           const progress = i / detail;

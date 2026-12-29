@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00.000 --> 00:07.000
+Eco-Loop: recorded EnergyPlus application replay.
+Dashboard: electricity, comfort and validated actions.
+
+00:07.000 --> 00:14.000
+Recorded facility demand and setpoint charts.
+The dashboard scrolls to zone telemetry.
+
+00:14.000 --> 00:21.000
+Pause and resume the replay.
+Zone telemetry sits beside recorded tool logs.
+
+00:21.000 --> 00:30.000
+Read telemetry → evaluate action → apply setpoints.
+Stored simulation footage; no live actuation.
+
+00:30.000 --> 00:36.000
+Architecture and six MCP tools.
+Current provider settings differ from the recorded run.
+
+00:36.000 --> 00:44.000
+Deterministic validation checks a proposal.
+A single-use token permits the action to be applied.
+
+00:44.000 --> 00:52.867
+Recorded electricity reduction: 0.35%.
+Comfort: 98.03%, down from 99.24%; budget flag false.
