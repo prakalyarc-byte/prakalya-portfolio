@@ -43,7 +43,7 @@ export default function Security() {
             setStage(0);
           }}
         >
-          <RotateCcw size={16} /> Reset exhibit
+          <RotateCcw size={16} /> Reset security exhibit
         </button>
         <label className="select-label">
           Bundled scenario

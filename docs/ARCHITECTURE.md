@@ -38,6 +38,8 @@ Static fingerprint and project studies are served from prerendered `/art/[form]`
 
 On small screens, the generated SVG is the default rendering. An explicit **3D** control loads the interactive renderer on demand, preserving the sculpture and project exploration while avoiding mandatory graphics startup on mobile. Desktop initializes the visible sculpture automatically. All essential controls and professional content remain HTML.
 
+The SVG representation samples 48 segments per ridge while the desktop WebGL geometry retains its higher detail. Every evidenced edge still has three ridges in either renderer. The artwork cache version changes when representation details change. Ridge material appearance updates only when selection, role or theme changes; a theme observer also repaints paused scenes.
+
 - **AI Decision Replay:** lazy-loads 672 exact baseline and optimized samples, and 168 audit-linked decisions. Tokens, redundant audit payloads and nonexistent model reasoning are omitted. The stored comfort-budget failure remains visible.
 - **Security Workflow Explorer:** displays reviewed scenario fixtures and 12 offline reproduced benchmark runs. Real tools and LLMs were disabled. The measured 100% known-negative indicator rate is shown alongside recall; no real-world effectiveness is inferred.
 - **Follow the Request:** a browser-side representative walkthrough of actual REST endpoints, service boundaries and SQL entity relationships, using fictional item #42.

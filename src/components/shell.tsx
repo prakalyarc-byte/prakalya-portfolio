@@ -99,11 +99,12 @@ export function Header() {
         <div className="header-tools">
           <button
             className="icon-button search-trigger"
-            aria-label="Search portfolio (⌘ K / Control K)"
+            aria-keyshortcuts="Meta+K Control+K"
             onClick={() => dialog.current?.showModal()}
           >
             <Search size={16} />
-            <kbd aria-hidden="true">⌘ K</kbd>
+            <span className="sr-only">Search portfolio</span>
+            <kbd>⌘ K</kbd>
           </button>
           <button className="icon-button" onClick={toggleTheme} aria-label="Toggle color theme">
             {dark ? (

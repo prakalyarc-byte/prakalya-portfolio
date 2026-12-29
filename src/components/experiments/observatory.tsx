@@ -104,7 +104,7 @@ export default function Observatory() {
             setReplayPlaying(false);
           }}
         >
-          <RotateCcw size={16} /> Reset exhibit
+          <RotateCcw size={16} /> Reset model observatory
         </button>
       </div>
       <div className="pipeline-stages" role="group" aria-label="Machine learning pipeline">
@@ -198,7 +198,6 @@ export default function Observatory() {
                 onClick={() => setCell(i)}
                 key={c.label}
                 aria-pressed={cell === i}
-                aria-label={`${c.label}: ${c.n}`}
               >
                 <strong>{c.n}</strong>
                 <span>{c.label}</span>

@@ -105,7 +105,7 @@ export default function RequestDemo() {
             setEntity(1);
           }}
         >
-          <RotateCcw size={16} /> Reset exhibit
+          <RotateCcw size={16} /> Reset request exhibit
         </button>
         <label className="select-label">
           Application action

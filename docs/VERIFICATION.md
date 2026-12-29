@@ -8,6 +8,33 @@ All 62 desktop/mobile browser cases passed. A subsequent normal Atlas screenshot
 
 The public résumé SHA-256 remains `0622d794cb9ac653398698ba85c42702ed062626064b20802f5830008ff385f8`, matching the Phase 1 privacy-reviewed PDF. Private material and credentials remain ignored. See [Phase 2](PHASE2.md) for changes, rendered review, dependency choices and rollback.
 
+### Final local measurements
+
+Lighthouse 13.9.1 measured the optimized production build with fresh Microsoft Edge 159 browsers, official desktop/default mobile configurations and other browser checks stopped. The SVG fallback retains every source-backed ridge while reducing its raw fingerprint asset from 134,070 to 73,672 bytes (45%). The rendered mobile fingerprint and all four forms were inspected after this change.
+
+| Configuration                              | Performance | Accessibility | Best practices | SEO |
+| ------------------------------------------ | ----------: | ------------: | -------------: | --: |
+| Phase 2 final local desktop                |         100 |           100 |            100 | 100 |
+| Phase 2 final local mobile simulation      |          93 |           100 |            100 | 100 |
+| Refreshed Phase 1 hosted desktop           |          93 |           100 |            100 | 100 |
+| Refreshed Phase 1 hosted mobile simulation |          88 |           100 |            100 | 100 |
+
+| Phase 2 lab metric       | Desktop | Mobile simulation |
+| ------------------------ | ------: | ----------------: |
+| Largest Contentful Paint |   0.4 s |             1.7 s |
+| Cumulative Layout Shift  |       0 |                 0 |
+| Total Blocking Time      |   60 ms |            310 ms |
+
+The refreshed Phase 1 measurements were taken against the still-live original site on the same machine; hosting and machine load differ from the local Phase 2 measurement. The earlier Phase 1 hosted result was 98/93. These lab scores are variable and are not field Core Web Vitals or a guarantee. Field INP remains unavailable.
+
+### Hosted preview and accessibility follow-up
+
+The GitHub-triggered feature preview at application commit `e0153b36980b3cc239b31eaa501ea5effa4e416c` passed checks of 13 professional routes and 17 assets/endpoints, public PDF integrity, production security headers, all four demos, Atlas, Recruiter View, X-Ray, static graphics, persistent themes and dark-theme axe scans on desktop/mobile. Temporary automation access was revoked, leaving zero bypass keys. GitHub CI passed all 62 browser cases, including Linux visual baselines, plus the source/build checks.
+
+The final label review aligned visible reset text and confusion-matrix accessible names and gave command search a natural text label. Expanded WCAG 2.1/2.2 Level A and AA checks and affected interactions passed 10 desktop/mobile cases. The lighter SVG then passed eight fingerprint, static/reduced-motion and WebGL-failure cases. Final source checks again passed 38 unit tests, types, lint and content validation.
+
+Protected Vercel previews intentionally prevent indexing and inject a feedback toolbar that the production CSP blocks. Their SEO/best-practice scores therefore do not represent the public site. The [release pull request](https://github.com/prakalyarc-byte/prakalya-portfolio/pull/1) records the final CI run, production deployment and public-domain verification. Production release is gated on the final branch checks and preview.
+
 ## Archived Phase 1 verification
 
 Local and hosted verification completed on 29 December 2026. Hosted checks were repeated after the final mobile layout change. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.

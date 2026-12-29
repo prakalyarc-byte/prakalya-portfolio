@@ -5,7 +5,7 @@ import type { ProjectId } from './types';
 export type Point = [number, number, number];
 export type Form = 'fingerprint' | ProjectId;
 export type Filament = { project: ProjectId; technology: string; points: Point[] };
-const artVersion = stableHash('exhibition-v2:' + projects.map((p) => p.commit).join(':')).toString(
+const artVersion = stableHash('exhibition-v3:' + projects.map((p) => p.commit).join(':')).toString(
   36,
 );
 export const artUrl = (form: Form, technology = '') =>
@@ -89,7 +89,8 @@ export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filamen
 }
 
 export function fingerprintPaths(form: Form = 'fingerprint') {
-  return makeFilaments(form, 90).map((f) => ({
+  // Keep the graph's ridges with fewer path segments in the mobile SVG renderer.
+  return makeFilaments(form, 48).map((f) => ({
     ...f,
     d: f.points
       .map(

@@ -162,7 +162,7 @@ test('model observatory preserves deployment distinction and exposes errors', as
   await expect(page.locator('.model-bar-row.deployed')).toContainText('Random Forest');
   await page.getByLabel('Compare', { exact: true }).selectOption('Recall');
   await expect(page.locator('.model-bar-row').first()).toContainText('Gaussian NB');
-  await page.getByRole('button', { name: 'False negatives: 6', exact: true }).click();
+  await page.getByRole('button', { name: '6 False negatives', exact: true }).click();
   await expect(page.locator('.cell-explanation')).toContainText('6 supplied positive records');
   await page.getByRole('button', { name: 'Forest feature importance' }).click();
   await expect(page.getByAltText(/impurity-based Random Forest/)).toBeVisible();
@@ -210,7 +210,7 @@ test('command search traps focus, navigates and closes with Escape', async ({ pa
   await page.goto('/');
   const dialog = page.getByRole('dialog');
   // Establish interactivity before exercising the document-level shortcut.
-  await page.getByRole('button', { name: /^Search portfolio \(/ }).click();
+  await page.getByRole('button', { name: /^Search portfolio/ }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Close search', exact: true }).click();
   await expect(dialog).not.toBeVisible();
@@ -295,7 +295,7 @@ test('core pages have no automated WCAG A/AA violations', async ({ page }) => {
   ]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
       .analyze();
     expect(
       results.violations,

@@ -28,6 +28,8 @@ An additional browser sweep visited all 13 professional routes across nine portr
 
 No npm packages were added. The 24,532-byte Latin Manrope variable font is locally hosted with its OFL license. Existing Three.js and native browser animation APIs supply the enhanced motion. No paid APIs or services are required.
 
+The mobile SVG keeps all graph-derived ridges using fewer polyline segments, reducing the raw fingerprint artwork by 45%. Final local Lighthouse measured 100 desktop / 93 mobile performance and 100 in accessibility, best practices and SEO. These are simulated lab measurements; see the verification record for methodology and comparison. Final label checks also include WCAG 2.1 Level A rules, with visible and accessible control names aligned.
+
 Existing evidence caveats remain: Eco-Loop's stored run and comfort trade-off, AARTA's offline fixture limitations and known-negative indicator rate, and PCOS's supplied holdout, leakage and lack of clinical validation. Original project test suites were not rerun. No health inference, scanners, patient data or original project backends are deployed. The public PDF is unchanged from the reviewed phone-redacted version.
 
 Performance measurements and release verification are recorded in [Verification](VERIFICATION.md). Field INP cannot be established from these lab tests. WebGL output depends on the device; SVG and HTML controls retain the content. Browser View Transitions are an enhancement, not a routing requirement. Public GitHub activity can be delayed or rate-limited and has a dated reviewed fallback.
