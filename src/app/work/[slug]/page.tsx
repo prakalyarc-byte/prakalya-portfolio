@@ -25,6 +25,14 @@ export async function generateMetadata({
           title: `${p.name} — Prakalya K R`,
           description: p.summary,
           url: `/work/${p.id}`,
+          images: [
+            {
+              url: `/work/${p.id}/opengraph-image`,
+              width: 1200,
+              height: 630,
+              alt: `${p.name} — Prakalya K R`,
+            },
+          ],
         },
       }
     : { title: 'Project not found' };
@@ -95,7 +103,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
       </section>
       <div className="section-shell page-content">
-        <div className="case-visual">
+        <div className="case-visual" style={{ viewTransitionName: `project-${p.id}` }}>
           {p.screenshots.length ? (
             <div className="case-visual-image" style={{ background: p.background }}>
               <Image

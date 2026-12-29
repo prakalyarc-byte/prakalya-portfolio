@@ -1,13 +1,26 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { Header, Footer } from '@/components/shell';
 import { Providers } from '@/components/providers';
+import { MotionSystem } from '@/components/motion-system';
 import './globals.css';
+
+const manrope = localFont({
+  src: '../../public/fonts/Manrope-latin-variable.woff2',
+  weight: '400 800',
+  display: 'swap',
+  variable: '--font-manrope',
+  adjustFontFallback: 'Arial',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://prakalya.dev'),
-  title: { default: 'Prakalya K R — The Digital Mind', template: '%s — Prakalya K R' },
+  title: {
+    default: 'Prakalya K R | Software Engineering, AI & Cybersecurity Portfolio',
+    template: '%s — Prakalya K R',
+  },
   description:
-    'Always curious. Always creating. Explore Prakalya K R’s engineering work in intelligent systems, software and cybersecurity.',
+    'Prakalya K R — engineering intelligent, secure systems. Explore source-backed software, AI and cybersecurity projects in an interactive engineering exhibition.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -21,7 +34,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#f5f2e9' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -32,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body id="top">
         <Providers>
+          <MotionSystem />
           <Header />
           <main id="main">{children}</main>
           <Footer />

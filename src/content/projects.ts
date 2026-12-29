@@ -59,7 +59,7 @@ export const projects: Project[] = [
     short: 'Intelligence, with boundaries.',
     category: 'AGENTIC AI / AUTONOMOUS SYSTEMS',
     year: '2026',
-    accent: '#365c64',
+    accent: '#23715f',
     background: '#dfe8e3',
     headline: 'A building that listens. An agent that checks.',
     summary:
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     short: 'Evidence before action.',
     category: 'CYBERSECURITY / MULTI-AGENT RESEARCH',
     year: '2026',
-    accent: '#61557c',
+    accent: '#7351a8',
     background: '#e6e2ec',
     headline: 'Many agents. One accountable workflow.',
     summary:
@@ -326,7 +326,7 @@ export const projects: Project[] = [
     short: 'A second life for campus essentials.',
     category: 'FULL-STACK / SOFTWARE ENGINEERING',
     year: '2026',
-    accent: '#315cea',
+    accent: '#256c9d',
     background: '#e2e6ef',
     headline: 'From a student’s listing to a complete system.',
     summary:
@@ -475,7 +475,7 @@ export const projects: Project[] = [
     short: 'Learning from data. Questioning the result.',
     category: 'APPLIED MACHINE LEARNING / DJANGO',
     year: '2026',
-    accent: '#824b62',
+    accent: '#945473',
     background: '#ece1e4',
     headline: 'A model is only part of the story.',
     summary:

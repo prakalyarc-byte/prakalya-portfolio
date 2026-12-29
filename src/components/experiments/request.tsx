@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useExhibitClock } from '@/lib/use-exhibit-clock';
 import { ArrowRight, ArrowUpRight, Play, Pause, RotateCcw } from 'lucide-react';
 import { projects, sourceUrl } from '@/content/projects';
 const p = projects[2];
@@ -86,20 +87,26 @@ export default function RequestDemo() {
   const [step, setStep] = useState(0);
   const [play, setPlay] = useState(false);
   const [entity, setEntity] = useState(1);
-  useEffect(() => {
-    if (!play) return;
-    const t = setInterval(() => {
-      if (!document.hidden) setStep((s) => (s + 1) % 6);
-    }, 1250);
-    return () => clearInterval(t);
-  }, [play]);
+  useExhibitClock('.request-demo', play, 1250, () => setStep((s) => (s + 1) % 6));
   return (
-    <div>
+    <div className="request-demo">
       <div className="demo-status">
         <span className="status-dot" /> REPRESENTATIVE REQUEST WALKTHROUGH
         <span>Fictional item #42 / browser-side only</span>
       </div>
       <div className="demo-selectors">
+        <button
+          className="lab-reset"
+          aria-label="Reset request exhibit"
+          onClick={() => {
+            setAction(0);
+            setStep(0);
+            setPlay(false);
+            setEntity(1);
+          }}
+        >
+          <RotateCcw size={16} /> Reset exhibit
+        </button>
         <label className="select-label">
           Application action
           <select

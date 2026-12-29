@@ -1,6 +1,6 @@
 # Prakalya — The Digital Mind
 
-**Always curious. Always creating.**
+**Engineering intelligent, secure systems.**
 
 [Live portfolio](https://prakalya.dev) · [Vercel alias](https://prakalya-portfolio.vercel.app) · [Public source](https://github.com/prakalyarc-byte/prakalya-portfolio)
 
@@ -10,16 +10,19 @@ A professional engineering portfolio built around a reproducible visual identity
 
 ## The experience
 
-- A graph-derived 3D fingerprint with SVG fallback, project focus, keyboard-accessible controls, rotation, pause and reset.
+- A recognizable graph-derived fingerprint with a 1.5-second filament assembly, project beacons, technology spotlight, pointer inertia, accessible project controls and a mobile SVG default with optional 3D.
 - Four continuous artistic transformations: building, agent network, application layers and ML data field. Ordinary scrolling and direct controls share the same state.
 - Four commit-pinned case studies: **Eco-Loop**, **AARTA**, **Campus Marketplace** and **PCOS Detection**.
 - **Under the Hood:** genuine application imagery, selectable architecture, actual source excerpts and evidence with limitations.
 - Four lazy-loaded exhibits: recorded AI decisions, simulated security workflows, representative application requests and aggregate model evaluation.
-- A searchable archive, engineering connections, documented milestones and shared interest highlighting.
-- A source-linked local portfolio assistant, explicitly labeled as deterministic search.
+- **Engineering Atlas:** measured, collision-aware category layouts, focused relationships, project expansion, search, filters, pan, zoom, fit, reset and an equivalent categorized list at the existing `/connections` route.
+- A quiet **[Recruiter View](https://prakalya.dev/recruiter)** with evidence-linked skills, experience, projects, availability and résumé access. Role preferences prioritize work without hiding the rest.
+- A searchable archive, expandable documented milestones and shared interest highlighting.
+- **Ask Prakalya:** a source-linked local portfolio assistant, explicitly labeled as deterministic search.
 - Cached public GitHub activity with a reviewed snapshot fallback.
 - Light / dark themes, command search, résumé download, print summary and direct professional contact.
 - Static professional content, reduced-motion support, adaptive graphics and no visitor tracking.
+- Readable 16–17px body type, 15px navigation, 12–14px metadata and project-specific social previews. The local Manrope font includes its SIL OFL license; no runtime packages were added for Phase 2.
 
 <img src="docs/screenshots/mobile.webp" alt="Actual portfolio at a 375-pixel mobile viewport" width="260" />
 
@@ -52,7 +55,7 @@ npm run build
 npm run test:e2e
 ```
 
-Browser tests use the installed Microsoft Edge on Windows. In CI, Playwright installs and uses Chromium. The suite starts a production server on port 3333. Use `/?static=1` to inspect the intentional graphics fallback.
+Browser tests use the installed Microsoft Edge on Windows by default. Set `PORTFOLIO_BROWSER=chromium` to use installed Playwright Chromium, matching CI. The suite starts a production server on port 3333. Use `/?static=1` to inspect the intentional graphics fallback. Atlas screenshot tests compare reviewed light and dark baselines at three sizes; geometric checks cover nine widths.
 
 ## Structure
 
@@ -67,7 +70,7 @@ public/images/           Necessary optimized public screenshots and charts
 tests/                   Content / graph tests and browser verification
 ```
 
-See [Architecture](docs/ARCHITECTURE.md), [Content updates](docs/CONTENT.md), [Deployment](docs/DEPLOYMENT.md) and [Verification](docs/VERIFICATION.md).
+See [Phase 2 refinement](docs/PHASE2.md), [Architecture](docs/ARCHITECTURE.md), [Content updates](docs/CONTENT.md), [Deployment](docs/DEPLOYMENT.md) and [Verification](docs/VERIFICATION.md).
 
 To evolve the fingerprint, review the new repository and its rights, add a stable project record with source-backed technology relationships, update the evidence inventory, and run verification before publishing. New verified edges create new ridges while existing identifier-derived phases remain stable.
 

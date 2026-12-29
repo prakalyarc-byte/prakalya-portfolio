@@ -36,7 +36,7 @@
   display: none;
 }
 .morph-sticky > .small-note {
-  font-size: 8px;
+  font-size: var(--text-caption);
   margin-top: 15px;
   max-width: 380px;
 }
@@ -57,7 +57,7 @@
   color: var(--accent);
 }
 .morph-chapters .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .morph-title {
@@ -72,13 +72,13 @@
   line-height: 1.2;
 }
 .morph-chapters article > p {
-  font-size: 13px;
+  font-size: var(--text-body);
   line-height: 1.9;
   color: var(--muted);
   max-width: 330px;
 }
 .morph-chapters .text-link {
-  font-size: 10px;
+  font-size: var(--text-ui);
 }
 @media (max-width: 1100px) {
   .morph-story {
@@ -106,13 +106,13 @@
     font-size: 28px;
   }
   .morph-chapters article > p {
-    font-size: 12px;
+    font-size: var(--text-body);
   }
   .morph-sticky > h2 {
     font-size: 39px;
   }
   .morph-sticky > .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 600px) {
@@ -148,7 +148,7 @@
     opacity: 1;
   }
   .morph-chapters .eyebrow {
-    font-size: 5px;
+    font-size: var(--text-caption);
     line-height: 1.8;
   }
   .morph-title {
@@ -161,16 +161,16 @@
     height: 16px;
   }
   .morph-chapters article > p {
-    font-size: 10px;
+    font-size: var(--text-body);
     line-height: 1.8;
     margin-bottom: 15px;
   }
   .morph-chapters .text-link {
-    font-size: 8px;
+    font-size: var(--text-ui);
     gap: 8px;
     margin-top: auto;
   }
   .morph-sticky > .small-note {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
 }

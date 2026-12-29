@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { projects } from '@/content/projects';
+import { projects, sourceUrl } from '@/content/projects';
 import type { Form } from '@/lib/fingerprint';
 import { Fingerprint } from './fingerprint';
 const notes = [
@@ -32,7 +32,7 @@ export function MorphStory() {
   return (
     <section className="morph-story section-shell" ref={root}>
       <div className="morph-sticky">
-        <span className="eyebrow">ONE FINGERPRINT / FOUR EXPRESSIONS</span>
+        <span className="eyebrow">THE SIGNATURE STUDIES / SCROLL TO TRANSFORM</span>
         <h2>
           The shape
           <br />
@@ -59,6 +59,21 @@ export function MorphStory() {
               <ArrowUpRight size={21} />
             </button>
             <p>{notes[i]}</p>
+            <div className="chapter-flow" aria-label={`${p.name} architecture preview`}>
+              {p.architecture.slice(0, 4).map((node, index) => (
+                <a
+                  key={node.id}
+                  href={sourceUrl(p, node.source)}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ '--step': index } as React.CSSProperties}
+                  title={node.role}
+                >
+                  {node.name}
+                  <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </div>
             <Link className="text-link" href={`/work/${p.id}`}>
               Follow the engineering
               <ArrowUpRight size={13} />

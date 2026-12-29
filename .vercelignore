@@ -11,3 +11,4 @@ docs/screenshots
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+AGENTS.md

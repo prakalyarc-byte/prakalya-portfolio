@@ -42,7 +42,11 @@ export function Exhibition() {
           The full case study <ArrowUpRight size={15} />
         </Link>
       </div>
-      <div className="experiment-shell" key={selected}>
+      <div
+        className="experiment-shell"
+        key={selected}
+        style={{ '--exhibit-accent': p.accent } as React.CSSProperties}
+      >
         <Experiment project={selected} />
       </div>
     </>

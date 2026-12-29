@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
 import fixtures from '@/content/security-fixtures.json';
 import { projects, sourceUrl } from '@/content/projects';
 const stages = [
@@ -34,6 +34,17 @@ export default function Security() {
         <span>Reproduced offline · no tools or LLM</span>
       </div>
       <div className="demo-selectors">
+        <button
+          className="lab-reset"
+          aria-label="Reset security exhibit"
+          onClick={() => {
+            setScenario(fixtures.scenarios[0].id);
+            setVariant('AARTA');
+            setStage(0);
+          }}
+        >
+          <RotateCcw size={16} /> Reset exhibit
+        </button>
         <label className="select-label">
           Bundled scenario
           <select

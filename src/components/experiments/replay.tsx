@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Play, Pause, RotateCcw, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { projects, sourceUrl } from '@/content/projects';
+import { useExhibitClock } from '@/lib/use-exhibit-clock';
 
 type Zone = {
   name: string;
@@ -60,13 +61,9 @@ export default function Replay() {
       });
     return () => abort.abort();
   }, [retry]);
-  useEffect(() => {
-    if (!playing || !data) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) setIndex((v) => (v + 4) % data.optimized.length);
-    }, 220);
-    return () => clearInterval(timer);
-  }, [playing, data]);
+  useExhibitClock('.replay-demo', playing && !!data, 220, () =>
+    setIndex((v) => (v + 4) % (data?.optimized.length ?? 672)),
+  );
   if (error)
     return (
       <div className="empty-state">
@@ -163,13 +160,11 @@ export default function Replay() {
           strokeWidth="1"
           strokeDasharray="3 4"
         />
-        <text x="0" y="216">
-          SAMPLE 1
-        </text>
-        <text x="806" y="216">
-          SAMPLE 672
-        </text>
       </svg>
+      <div className="chart-axis">
+        <span>SAMPLE 1</span>
+        <span>SAMPLE 672</span>
+      </div>
       <label className="sr-only" htmlFor="replay-position">
         Recorded simulation sample
       </label>
@@ -217,6 +212,7 @@ export default function Replay() {
             onClick={() => {
               setIndex(0);
               setPlaying(false);
+              setZone(1);
             }}
           >
             <RotateCcw size={16} />

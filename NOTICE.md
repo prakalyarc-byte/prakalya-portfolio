@@ -8,4 +8,4 @@ The Eco-Loop dashboard image is a genuine local browser capture of the unmodifie
 
 The PCOS charts are the repository's published aggregate evaluation charts. Patient records, trained models and private comparison artifacts are excluded. AARTA exhibits contain scenario fixtures and aggregate benchmark results, with no scanner or execution interface.
 
-System Arial / Helvetica, Georgia and Courier New font families use fonts installed on the visitor's device. No font files are redistributed. Lucide icons, Three.js, React, Next.js and the other dependencies retain their respective upstream licenses; see their package metadata and license files.
+Manrope is served locally from the unmodified Google Fonts Latin variable subset. Copyright 2018 The Manrope Project Authors; distributed under the SIL Open Font License 1.1, included at `public/fonts/Manrope-OFL.txt`. Georgia and Courier New use fonts installed on the visitor's device. Lucide icons, Three.js, React, Next.js and the other dependencies retain their respective upstream licenses; see their package metadata and license files.

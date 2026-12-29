@@ -1,5 +1,15 @@
 # Verification
 
+## Phase 2 refinement — 29 December 2026
+
+The current refinement passed TypeScript, ESLint, 38 unit tests, content validation and a production build with 52 prerendered pages/assets, including 28 graph-derived artwork routes and four project sharing images. `npm audit` reports zero known vulnerabilities. No package dependencies changed.
+
+All 62 desktop/mobile browser cases passed. A subsequent normal Atlas screenshot comparison passed, followed by four final responsive and visual cases after correcting two narrow selector layouts. Tests cover all original features and the new Atlas, Recruiter View, reset controls, theme persistence, route transitions and technology spotlight. Atlas label rectangles were checked at all nine requested widths. Overflow regression checks also include the 320px archive and 844×390 landscape Evolution layout.
+
+The public résumé SHA-256 remains `0622d794cb9ac653398698ba85c42702ed062626064b20802f5830008ff385f8`, matching the Phase 1 privacy-reviewed PDF. Private material and credentials remain ignored. See [Phase 2](PHASE2.md) for changes, rendered review, dependency choices and rollback.
+
+## Archived Phase 1 verification
+
 Local and hosted verification completed on 29 December 2026. Hosted checks were repeated after the final mobile layout change. This record distinguishes the portfolio's own checks from evidence reported by the original project repositories.
 
 ## Executed checks

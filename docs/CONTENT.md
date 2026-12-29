@@ -12,4 +12,10 @@ The public site changes through a reviewed content commit. GitHub activity never
 
 All existing filaments use project/technology ID pairs for phase generation. New edges add ridges while existing identities remain stable. Node size, ridge count and degree are not proficiency measurements.
 
+When adding a technology, review its navigation category in `src/lib/atlas-layout.ts`. Category grouping organizes the Atlas; the canonical evidence edges continue to come from project source paths. The SVG technology spotlight and project-sharing images are regenerated from the same inventory during the build.
+
+Check the homepage evidence highlights, Recruiter View, project-specific artwork and local assistant when the reviewed inventory changes. Maintain disclosure of recorded, simulated, illustrative and academic material. A public repository's primary language is separate from its actual reviewed technology stack.
+
+Atlas visual baselines live alongside the browser tests. After an intentional layout or content change, generate proposed snapshots with `npm run test:e2e -- tests/e2e/phase2.spec.ts --update-snapshots`, inspect the rendered images, and then run the tests normally to compare against the reviewed baselines. Do not approve snapshot changes merely to silence a failure. Responsive tests also check actual label rectangles at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 pixels.
+
 For résumé updates, keep the original in ignored `source-materials/`. Create a separate public PDF, remove private phone numbers and all telephone links, remove sensitive identifiers and metadata, and inspect both extracted text and the rendered PDF. Update the professional summary and provenance together.

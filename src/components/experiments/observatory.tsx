@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useExhibitClock } from '@/lib/use-exhibit-clock';
 import Image from 'next/image';
 import { ArrowUpRight, Play, Pause, RotateCcw } from 'lucide-react';
 import models from '@/content/models.json';
@@ -73,21 +74,38 @@ export default function Observatory() {
   const [chart, setChart] = useState<'roc' | 'features'>('roc');
   const [replayStep, setReplayStep] = useState(0);
   const [replayPlaying, setReplayPlaying] = useState(false);
-  useEffect(() => {
-    if (!replayPlaying) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) setReplayStep((value) => (value + 1) % syntheticSteps.length);
-    }, 1800);
-    return () => clearInterval(timer);
-  }, [replayPlaying]);
+  useExhibitClock('.model-observatory', replayPlaying, 1800, () =>
+    setReplayStep((value) => (value + 1) % syntheticSteps.length),
+  );
   const sorted = models
     .filter((m) => m.Model.toLowerCase().includes(filter.toLowerCase()))
     .sort((a, b) => b[metric] - a[metric]);
   return (
-    <div>
+    <div className="model-observatory">
       <div className="demo-status">
         <span className="status-dot" /> EDUCATIONAL / AGGREGATE EVALUATION
         <span>Supplied holdout · no public inference</span>
+      </div>
+      <div className="lab-guidance">
+        <p>
+          Compare the 13 classifiers, inspect errors and follow the recorded application workflow.
+          All results are aggregate, supplied evaluation data.
+        </p>
+        <button
+          className="lab-reset"
+          aria-label="Reset model observatory"
+          onClick={() => {
+            setStage(0);
+            setMetric('Accuracy');
+            setCell(2);
+            setFilter('');
+            setChart('roc');
+            setReplayStep(0);
+            setReplayPlaying(false);
+          }}
+        >
+          <RotateCcw size={16} /> Reset exhibit
+        </button>
       </div>
       <div className="pipeline-stages" role="group" aria-label="Machine learning pipeline">
         {stages.map((s, i) => (
@@ -240,6 +258,14 @@ export default function Observatory() {
             ? 'Impurity importance is not a causal or patient-level explanation.'
             : 'Curves are from the supplied holdout, not an independent clinical cohort.'}
         </p>
+        <a
+          className="text-link"
+          href={chart === 'roc' ? '/images/pcos-roc.webp' : '/images/pcos-features.webp'}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open full-size evaluation chart <ArrowUpRight size={15} />
+        </a>
       </div>
       <p className="demo-caveat">
         Not clinically validated. Pre-split imputation and supervised feature selection can inflate

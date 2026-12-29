@@ -12,6 +12,7 @@ test('all public routes, metadata and downloadable assets respond', async ({ req
     '/about',
     '/resume',
     '/contact',
+    '/recruiter',
     ...slugs.map((s) => `/work/${s}`),
   ]) {
     const response = await request.get(path);
@@ -42,9 +43,7 @@ test('home renders the identity and accessible fingerprint controls', async ({
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(
-    page.getByRole('heading', { name: 'Always curious. Always creating.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Prakalya K R.' })).toBeVisible();
   if (isMobile) {
     await page
       .locator('.hero-sculpture')
@@ -211,7 +210,7 @@ test('command search traps focus, navigates and closes with Escape', async ({ pa
   await page.goto('/');
   const dialog = page.getByRole('dialog');
   // Establish interactivity before exercising the document-level shortcut.
-  await page.getByRole('button', { name: 'Search portfolio (Control K)', exact: true }).click();
+  await page.getByRole('button', { name: /^Search portfolio \(/ }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Close search', exact: true }).click();
   await expect(dialog).not.toBeVisible();
@@ -228,6 +227,7 @@ test('theme persists and navigation remains keyboard accessible', async ({ page,
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.header-tools [data-theme-icon="sun"]')).toBeVisible();
   await page.getByRole('button', { name: 'Toggle color theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   if (isMobile) {
@@ -247,9 +247,7 @@ test('static graphics and reduced-motion experiences retain professional content
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?static=1');
-  await expect(
-    page.getByRole('heading', { name: 'Always curious. Always creating.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Prakalya K R.' })).toBeVisible();
   await expect(page.locator('.hero-sculpture .fingerprint-fallback')).toBeVisible();
   await expect(page.locator('.fingerprint-canvas canvas')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Download résumé/ }).first()).toHaveAttribute(
@@ -265,11 +263,13 @@ test('reviewed activity remains visible if integration fails', async ({ page }) 
   await expect(page.locator('.activity-section')).toContainText('Reviewed snapshot');
 });
 test('no horizontal overflow at required responsive widths', async ({ page }) => {
-  test.setTimeout(120000);
-  for (const width of [375, 768, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
+  test.setTimeout(180000);
+  for (const width of [320, 375, 390, 430, 768, 844, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: width === 844 ? 390 : 900 });
     for (const path of [
       '/',
+      '/work',
+      '/evolution',
       '/explore?project=pcos-detection',
       '/connections',
       '/work/campus-marketplace',
@@ -284,7 +284,15 @@ test('no horizontal overflow at required responsive widths', async ({ page }) =>
 });
 test('core pages have no automated WCAG A/AA violations', async ({ page }) => {
   test.setTimeout(120000);
-  for (const path of ['/', '/work', '/about', '/contact', '/connections', '/resume']) {
+  for (const path of [
+    '/',
+    '/work',
+    '/about',
+    '/contact',
+    '/connections',
+    '/resume',
+    '/recruiter',
+  ]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])

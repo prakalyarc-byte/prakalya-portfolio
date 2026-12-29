@@ -66,7 +66,7 @@ export default function About() {
                 <br />
                 {profile.university}
                 <br />
-                CGPA: 7.85/10, as listed in the supplied résumé.
+                CGPA: 7.85/10.
               </p>
               <p>
                 Coursework includes Data Structures & Algorithms, Database Management Systems,
@@ -149,7 +149,7 @@ export default function About() {
             ))}
           </div>
           <details className="graph-text-list">
-            <summary>Additional skills listed in the supplied résumé</summary>
+            <summary>Additional professional skills</summary>
             {resumeSkills.map((s) => (
               <p key={s.label} className="small-note">
                 <strong>{s.label}:</strong> {s.value}

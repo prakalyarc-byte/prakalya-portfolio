@@ -5,10 +5,13 @@ import type { ProjectId } from './types';
 export type Point = [number, number, number];
 export type Form = 'fingerprint' | ProjectId;
 export type Filament = { project: ProjectId; technology: string; points: Point[] };
-const artVersion = stableHash(projects.map((p) => p.commit).join(':')).toString(36);
-export const artUrl = (form: Form) => `/art/${form}?v=${artVersion}`;
+const artVersion = stableHash('exhibition-v2:' + projects.map((p) => p.commit).join(':')).toString(
+  36,
+);
+export const artUrl = (form: Form, technology = '') =>
+  `/art/${technology ? `technology-${technology}` : form}?v=${artVersion}`;
 
-// One bundle per project; one ridge per evidenced technology edge. The stable
+// One bundle per project; three ridges per evidenced technology edge. The stable
 // identifier controls its phase. Existing ridges stay fixed when the graph grows.
 export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filament[] {
   return projects.flatMap((project) => {
@@ -26,11 +29,13 @@ export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filamen
         const band = (ridge - 1) * 0.018;
         const points: Point[] = Array.from({ length: detail + 1 }, (_, i) => {
           const t = (i / detail) * Math.PI * 2;
-          const r = 1.1 + 0.27 * Math.cos(3 * t + p) + seed * 0.19 + band;
+          const radius = 0.25 + seed * 0.96 + band;
+          const angle = -0.38 * Math.PI + (i / detail) * 1.76 * Math.PI;
+          const whorl = angle + 0.2 * (1 - radius) * Math.sin(angle);
           const base: Point = [
-            r * Math.cos(t),
-            r * Math.sin(t) * 0.94,
-            0.48 * Math.sin(3 * t + p) + 0.23 * Math.cos(t + offset),
+            radius * Math.cos(whorl) * 0.87 + 0.07 * Math.sin(2 * whorl) * radius,
+            radius * Math.sin(whorl) * 1.28 + 0.08 * (1 - radius),
+            0.18 * (1 - radius * radius) + 0.045 * Math.sin(whorl + offset) * radius,
           ];
           if (form === 'fingerprint') return base;
           const n = seed + ridge * 0.025;
@@ -45,10 +50,10 @@ export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filamen
                   : side < 3
                     ? 0.7
                     : 0.7 - 1.4 * (side - 3);
-            return [x * 0.85, -1.05 + n * 2.1, z];
+            return [x * 0.85, -1.05 + Math.floor(seed * 6) * 0.36 + band, z];
           }
           if (form === 'aarta') {
-            const a = (Math.floor(seed * 5) / 5) * Math.PI * 2;
+            const a = (Math.floor(seed * 7) / 7) * Math.PI * 2;
             return [
               Math.cos(a) * 1.05 + 0.28 * Math.cos(t + p),
               Math.sin(a) * 1.05 + 0.28 * Math.sin(t + p),
@@ -65,8 +70,17 @@ export function makeFilaments(form: Form = 'fingerprint', detail = 112): Filamen
               (layer - 1.5) * 0.48 + seed * 0.12,
             ];
           }
-          const branches = Math.floor(seed * 4) + 2;
-          return [Math.sin(t) * (0.2 + n), Math.cos(t) * 1.2, Math.sin(t * branches + p) * 0.35];
+          const progress = i / detail;
+          const stages: Point[] = [
+            [-1.4, (n - 0.5) * 2, 0.1 * Math.sin(p)],
+            [-0.65, (n - 0.5) * 1.2, band],
+            [0.15, (Math.floor(seed * 13) - 6) * 0.16, 0.15 * Math.cos(p)],
+            [0.85, (n - 0.5) * 0.3, band],
+            [1.4, 0, band],
+          ];
+          const step = Math.min(3, Math.floor(progress * 4));
+          const blend = progress === 1 ? 1 : progress * 4 - step;
+          return stages[step].map((v, k) => v + (stages[step + 1][k] - v) * blend) as Point;
         });
         return { project: project.id, technology: edge.target, points };
       }),
