@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, Mail, Download } from 'lucide-react';
 import { profile } from '@/content/projects';
+import { resumeDocument } from '@/content/profile';
 import { CopyButton } from '@/components/shell';
 export const metadata: Metadata = {
   title: 'Contact',
@@ -47,7 +48,7 @@ export default function Contact() {
                 <span>LinkedIn / Prakalya K R</span>
                 <ArrowUpRight size={17} />
               </a>
-              <a href="/Prakalya-K-R-Resume.pdf" download>
+              <a href={resumeDocument.href} download>
                 <span>Download the résumé</span>
                 <Download size={16} />
               </a>
@@ -68,11 +69,11 @@ export default function Contact() {
             <div>
               <span className="eyebrow">EDUCATION</span>
               <p>
-                B.Tech Computer Science
+                {profile.degree}
                 <br />
-                SASTRA University
+                {profile.university}
                 <br />
-                Class of 2027
+                Expected {profile.graduationMonth}
               </p>
             </div>
             <div>

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { projects, techName } from '@/content/projects';
+import { resumeProjects, resumeDocument } from '@/content/profile';
 import { InterestPicker } from './interest-picker';
 import { useInterest } from './providers';
 export function RecruiterProjects() {
@@ -26,6 +27,7 @@ export function RecruiterProjects() {
           >
             <span className="eyebrow">{p.category}</span>
             <h3>{p.name}</h3>
+            <p className="small-note">Résumé project period · {resumeProjects[p.id].period}</p>
             <p>{p.summary}</p>
             <ul className="recruiter-outcomes">
               {p.metrics.slice(0, 2).map((m) => (
@@ -64,7 +66,8 @@ export function RecruiterProjects() {
         ))}
       </div>
       <p className="small-note">
-        Your selected lens puts related projects first. Every project remains available.
+        Your selected lens puts related projects first. Every project remains available. Project
+        periods follow the <a href={resumeDocument.href}>updated résumé</a>.
       </p>
     </>
   );

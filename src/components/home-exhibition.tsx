@@ -16,7 +16,7 @@ import { MorphStory } from './morph-story';
 import { Conversation } from './conversation';
 import { Activity } from './activity';
 import { projects, profile, sourceUrl } from '@/content/projects';
-import { experience, certification } from '@/content/profile';
+import { experience, certification, resumeDocument } from '@/content/profile';
 
 export function HomeExhibition() {
   const glimpses = [
@@ -81,12 +81,12 @@ export function HomeExhibition() {
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
                 <Linkedin size={17} /> LinkedIn <ArrowUpRight size={13} />
               </a>
-              <a href="/Prakalya-K-R-Resume.pdf" className="resume-link" download>
+              <a href={resumeDocument.href} className="resume-link" download>
                 Download résumé <ArrowUpRight size={14} />
               </a>
             </div>
             <p className="hero-education">
-              SASTRA Deemed to be University · Class of 2027
+              {profile.university} · Class of {profile.graduation}
               <br />
               <span>Software Engineering · AI & ML · Cybersecurity</span>
             </p>

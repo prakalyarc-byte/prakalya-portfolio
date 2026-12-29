@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { projects, technologies, sourceUrl } from '../src/content/projects';
+import { projects, technologies, sourceUrl, profile } from '../src/content/projects';
+import { resumeDocument, resumeSkills, resumeProjects } from '../src/content/profile';
 import { graphNodes, graphEdges, matchingProjects, connectedNodes } from '../src/lib/graph';
 import { makeFilaments } from '../src/lib/fingerprint';
 import { answerQuestion } from '../src/lib/retrieval';
 import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import inventory from '../public/data/inventory.json';
 import fixtures from '../src/content/security-fixtures.json';
 import models from '../src/content/models.json';
@@ -152,6 +154,8 @@ describe('local retrieval', () => {
     'What classifiers were evaluated?',
     'When does Prakalya graduate?',
     'Where can I download the resume?',
+    'Where can I find your LinkedIn profile?',
+    'What skills are listed in the updated resume?',
   ])('grounds a supported answer: %s', (q) => {
     const answer = answerQuestion(q);
     expect(answer.sources.length).toBeGreaterThan(0);
@@ -171,5 +175,30 @@ describe('local retrieval', () => {
       'enough reviewed evidence',
     );
     expect(answerQuestion('a'.repeat(5000)).text.length).toBeLessThan(500);
+  });
+});
+
+describe('updated public résumé', () => {
+  it('ships only the privacy-verified PDF with the current clickable LinkedIn target', () => {
+    const bytes = readFileSync('public/Prakalya-K-R-Resume.pdf');
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(resumeDocument.sha256);
+    expect(bytes.toString('latin1')).toContain(profile.linkedin);
+    expect(bytes.toString('latin1')).not.toMatch(/tel:/i);
+    expect(resumeDocument.href).toContain(resumeDocument.sha256.slice(0, 12));
+  });
+  it('grounds the current LinkedIn profile and résumé periods without changing evidence claims', () => {
+    expect(profile.linkedin).toBe('https://www.linkedin.com/in/prakalya-k-r/');
+    expect(answerQuestion('Where is your LinkedIn profile?').sources).toContainEqual({
+      label: 'LinkedIn profile',
+      href: profile.linkedin,
+    });
+    expect(answerQuestion('When was Eco-Loop developed?').text).toContain(
+      resumeProjects['eco-loop-building-agents'].period,
+    );
+    expect(answerQuestion('How does Eco-Loop validate decisions?').text).toContain(
+      'deterministically',
+    );
+    expect(resumeSkills.some((skill) => skill.value.includes('PyTorch'))).toBe(true);
+    expect(technologies.some((technology) => technology.id === 'pytorch')).toBe(false);
   });
 });

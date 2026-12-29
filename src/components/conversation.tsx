@@ -44,6 +44,7 @@ export function Conversation() {
             'Why was Random Forest selected?',
             'What is your internship experience?',
             'Which projects demonstrate SRE or automation skills?',
+            'Where can I find your LinkedIn profile?',
           ].map((q) => (
             <button key={q} onClick={() => ask(q)}>
               {q}

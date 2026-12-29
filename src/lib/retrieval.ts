@@ -1,4 +1,5 @@
 import { profile, projects, sourceUrl, techName } from '@/content/projects';
+import { resumeDocument, resumeSkills, resumeProjects, experience } from '@/content/profile';
 export type Answer = { text: string; sources: { label: string; href: string }[] };
 export function answerQuestion(input: string): Answer {
   const q = input.trim().slice(0, 400).toLowerCase();
@@ -6,6 +7,31 @@ export function answerQuestion(input: string): Answer {
     return {
       text: 'Ask about a project, a technology, my education or availability.',
       sources: [],
+    };
+  if (/linkedin|linked.in|professional (?:profile|network)/.test(q))
+    return {
+      text: `${profile.name}’s LinkedIn profile is ${profile.linkedin}. You can also explore the reviewed engineering work on GitHub.`,
+      sources: [
+        { label: 'LinkedIn profile', href: profile.linkedin },
+        { label: 'GitHub', href: profile.github },
+      ],
+    };
+  if (/résumé|resume|cv\b/.test(q) && /skills|technolog/.test(q))
+    return {
+      text: resumeSkills.map((skill) => `${skill.label}: ${skill.value}.`).join(' '),
+      sources: [
+        { label: 'Updated résumé', href: resumeDocument.href },
+        { label: 'Project-backed relationships', href: '/connections' },
+      ],
+    };
+  const datedProject = projects.find((project) => q.includes(project.id.split('-')[0]));
+  if (datedProject && /\b(?:when|period|timeline|dates?)\b/.test(q))
+    return {
+      text: `The updated résumé lists ${datedProject.name} for ${resumeProjects[datedProject.id].period}. This is the résumé’s development period, separate from public repository creation and reviewed snapshot dates.`,
+      sources: [
+        { label: 'Updated résumé', href: resumeDocument.href },
+        { label: 'Project case study', href: `/work/${datedProject.id}` },
+      ],
     };
   if (/strongest|core.*skill|technical skill/.test(q))
     return {
@@ -22,9 +48,9 @@ export function answerQuestion(input: string): Answer {
     };
   if (/graduate|graduation|university|education|degree|cgpa/.test(q))
     return {
-      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: May 2027. CGPA: 7.85/10.`,
+      text: `${profile.name} is pursuing ${profile.degree}, specializing in ${profile.specialization}, at ${profile.university}. Expected graduation: ${profile.graduationMonth}. CGPA: ${profile.cgpa}.`,
       sources: [
-        { label: 'Public résumé', href: '/Prakalya-K-R-Resume.pdf' },
+        { label: 'Public résumé', href: resumeDocument.href },
         { label: 'About Prakalya', href: '/about' },
       ],
     };
@@ -32,16 +58,17 @@ export function answerQuestion(input: string): Answer {
     return {
       text: 'The public résumé is available as a PDF. It includes education, the web development internship, projects, skills and certification.',
       sources: [
-        { label: 'Download résumé', href: '/Prakalya-K-R-Resume.pdf' },
+        { label: 'Download résumé', href: resumeDocument.href },
         { label: 'Professional summary', href: '/resume' },
       ],
     };
   if (/contact|email|opportunit|internship|available|location/.test(q))
     return {
-      text: `Prakalya is open to internships and graduate full-time opportunities. Preferred locations: ${profile.locations}. Reach her at ${profile.email}. In June 2025, she worked as a Web Development Intern at Bull Machines Pvt. Ltd on a responsive Employee Task Management Dashboard, MySQL operations and Apache deployment.`,
+      text: `Prakalya is open to internships and graduate full-time opportunities. Preferred locations: ${profile.locations}. Reach her at ${profile.email}. In ${experience.date}, she worked as a ${experience.role} at ${experience.company} on a responsive Employee Task Management Dashboard, MySQL operations and Apache deployment.`,
       sources: [
         { label: 'Contact & availability', href: '/contact' },
         { label: 'Résumé', href: '/resume' },
+        { label: 'LinkedIn profile', href: profile.linkedin },
       ],
     };
   if (/python/.test(q)) {

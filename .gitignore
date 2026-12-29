@@ -5,6 +5,7 @@ out/
 .env*
 !.env.example
 source-materials/
+Resume.pdf
 .research/
 .local/
 test-results/

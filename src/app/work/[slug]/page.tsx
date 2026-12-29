@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { projects, projectById, sourceUrl, techName } from '@/content/projects';
+import { resumeDocument, resumeProjects } from '@/content/profile';
 import { UnderHood } from '@/components/under-hood';
 import { ProjectArt } from '@/components/project-art';
 import { Experiment } from '@/components/experiments';
@@ -83,6 +84,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </div>
           </div>
         </div>
+        <p className="small-note">
+          Résumé project period · {resumeProjects[p.id].period}.{' '}
+          <a href={resumeDocument.href}>Updated résumé ↗</a>
+        </p>
         <div className="case-actions">
           <Link className="button" href="#under-the-hood">
             Under the Hood <ArrowRight size={15} />
